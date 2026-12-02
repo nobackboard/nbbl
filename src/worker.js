@@ -258,6 +258,17 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/contact') return handleContact(request, env);
     if (url.pathname === '/api/youtube-shorts') return handleYouTubeShorts(request, ctx);
+    // AI discovery file (llmstxt.org). Served from the static llms.txt asset with explicit headers.
+    if (url.pathname === '/llms.txt') {
+      const r = await env.ASSETS.fetch(new Request(new URL('/llms.txt', url), request));
+      if (r.ok) {
+        const h = new Headers(r.headers);
+        h.set('Content-Type', 'text/plain; charset=utf-8');
+        h.set('Cache-Control', 'public, max-age=3600');
+        h.set('Strict-Transport-Security', 'max-age=63072000');
+        return new Response(r.body, { status: 200, headers: h });
+      }
+    }
     // html_handling is "none" (exact Vercel parity for /index.html and the verification file),
     // so serve "/" from /index.html here.
     if (url.pathname === '/') {

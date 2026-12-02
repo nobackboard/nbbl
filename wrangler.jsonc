@@ -14,7 +14,9 @@
     "directory": ".",
     "binding": "ASSETS",
     "html_handling": "none",
-    "not_found_handling": "none"
+    "not_found_handling": "none",
+    // /llms.txt goes through src/worker.js so it gets text/plain + a 1-hour Cache-Control.
+    "run_worker_first": ["/llms.txt"]
   },
   "vars": {
     "RESEND_FROM_EMAIL": "members@nobackboard.com"

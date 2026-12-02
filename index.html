@@ -736,7 +736,18 @@
 .nbbl-foot .nf-shell{width:min(1240px,calc(100% - 56px));margin:auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem}
 .nbbl-foot .nf-brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:#f4f5f7;font:800 1.55rem/1 'Barlow Condensed','Oswald','Arial Narrow',Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .nbbl-foot .nf-brand img{width:46px;height:46px;object-fit:contain;display:block}
-.nbbl-foot .nf-org{margin:1rem 0 0;font-size:.9rem;color:#b7bcc6}
+.nbbl-foot .nf-about{margin:1.5rem 0 0}
+.nbbl-foot .nf-about h4{font:800 1.4rem/.92 'Barlow Condensed','Oswald','Arial Narrow',Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;margin:0 0 .8rem;color:#f4f5f7}
+.nbbl-foot .nf-about p,.nbbl-foot .nf-about li{font-size:.85rem;line-height:1.6;color:#b7bcc6}
+.nbbl-foot .nf-about p{margin:0 0 .75rem}
+.nbbl-foot .nf-about ul{list-style:none;margin:0 0 .75rem;padding:0}
+.nbbl-foot .nf-about li{margin:0 0 .5rem;padding-left:.9rem;position:relative}
+.nbbl-foot .nf-about li::before{content:"";position:absolute;left:0;top:.68em;width:.3rem;height:.3rem;border-radius:50%;background:#E70910}
+.nbbl-foot .nf-about strong{color:#f4f5f7;font-weight:700}
+.nbbl-foot .nf-about em{display:block;font-size:.78rem;margin-top:.2rem}
+.nbbl-foot .nf-about a{color:#b7bcc6;text-decoration:underline;text-underline-offset:2px}
+.nbbl-foot .nf-about a:hover{color:#fff}
+.nbbl-foot .nf-about .nf-about-org{font-size:.8rem;margin:0}
 .nbbl-foot .nf-links{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin-top:1rem}
 .nbbl-foot .nf-links a{font-size:.85rem;color:#b7bcc6;padding:.5rem 0;display:inline-block;text-decoration:underline;text-underline-offset:2px}
 .nbbl-foot .nf-links a:hover{color:#fff}
@@ -744,12 +755,31 @@
 .nbbl-foot .nf-disc p{font-size:.8rem;line-height:1.6;color:#b7bcc6;margin:0 0 .75rem}
 .nbbl-foot a:focus-visible{outline:3px solid #f6ee16;outline-offset:3px}
 @media (max-width:860px){.nbbl-foot .nf-shell{grid-template-columns:1fr;gap:2rem;width:calc(100% - 32px)}}
+/* Desktop: full-width rows - logo + About NBBL, then IMPORTANT INFORMATION, then links. Mobile keeps DOM order (About, links, Important Information). */
+@media (min-width:861px){
+.nbbl-foot .nf-shell{grid-template-columns:1fr;gap:0}
+.nbbl-foot .nf-main{display:contents}
+.nbbl-foot .nf-brand{justify-self:start}
+.nbbl-foot .nf-disc{order:2;margin-top:2.25rem;padding-top:2.25rem;border-top:1px solid rgba(255,255,255,.14)}
+.nbbl-foot .nf-links{order:3;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.14)}
+}
 </style>
     <footer class="nbbl-foot">
       <div class="nf-shell">
-        <div>
+        <div class="nf-main">
           <a class="nf-brand" href="https://nobackboard.com"><img src="logo.png" alt="" width="46" height="46">NBBL</a>
-          <p class="nf-org">No Backboard Basketball League LLC<br>Gilbert, Arizona</p>
+          <section class="nf-about" aria-labelledby="nf-about-h">
+            <h4 id="nf-about-h">About NBBL</h4>
+            <p>No Backboard Basketball League (NBBL) is a phygital sports and media company that turns its training gym into a content hub and uses AI to power the data infrastructure that brings a new sport from the court to screens everywhere. Founded by <a href="https://www.linkedin.com/in/mark-tee-armstrong-7a55b039/" target="_blank" rel="noopener">Mark Tee Armstrong</a>, NBBL trains players and films sessions at the Gilbert Showcase Gym in Gilbert, Arizona, and is now on the Road to the World's First NBBL Dunk Contest.</p>
+            <ul>
+              <li><strong>Watch and follow free:</strong> join as a fan at <a href="https://members.nobackboard.com/" data-portal-placement="footer_about">members.nobackboard.com</a>.</li>
+              <li><strong>Become a Founding Member:</strong> $20 one time, no auto-renewal. <em>Presale of future platform access. The member platform is in beta testing; target launch February 1, 2027, not guaranteed. Term November 1, 2026 – December 31, 2027. Not an investment. Full refund within 14 days.</em></li>
+              <li><strong>Train with NBBL:</strong> Four Session Development Evaluation for teams and schools, $1,700, at the Gilbert Showcase Gym, 1383 E Baseline Rd, Gilbert, AZ 85233. <a href="https://nobackboardbasketballgym.com/?package=school-eval#book">Book an evaluation</a></li>
+              <li><strong>Follow:</strong> <a href="https://www.instagram.com/nobackboards/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@nobackboards" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.youtube.com/@nobackboards" target="_blank" rel="noopener">YouTube</a> · <a href="https://x.com/nobackboards" target="_blank" rel="noopener">X</a> · <a href="https://www.facebook.com/nobackboards" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/company/no-backboard-basketball-league" target="_blank" rel="noopener">LinkedIn</a> (@nobackboards)</li>
+              <li><strong>Contact and press:</strong> <a href="https://www.linkedin.com/in/mark-tee-armstrong-7a55b039/" target="_blank" rel="noopener">Mark Tee Armstrong</a>, <a href="mailto:mark@nobackboard.com">mark@nobackboard.com</a></li>
+            </ul>
+            <p class="nf-about-org">No Backboard Basketball League LLC · Phoenix, Arizona</p>
+          </section>
           <div class="nf-links">
             <a href="https://nobackboard.com" rel="noopener noreferrer">NoBackboard.com</a>
             <a href="https://members.nobackboard.com/" data-portal-placement="footer">Members Portal</a>
@@ -760,8 +790,6 @@
             <a href="https://nobackboardbasketballgym.com/assets/NBBL%20Privacy%20Policy.pdf" rel="noopener noreferrer">General gym Privacy Policy</a>
             <a href="https://nobackboard.com/founding/referral-credit-terms" rel="noopener noreferrer">Referral Credit Terms</a>
             <a href="mailto:members@nobackboard.com">Contact</a>
-            <a href="https://www.instagram.com/nobackboards/" rel="noopener noreferrer">Instagram</a>
-            <a href="https://www.tiktok.com/@nobackboards" rel="noopener noreferrer">TikTok</a>
           </div>
         </div>
         <div class="nf-disc">
