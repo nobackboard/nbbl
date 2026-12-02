@@ -755,10 +755,18 @@
 .nbbl-foot .nf-disc p{font-size:.8rem;line-height:1.6;color:#b7bcc6;margin:0 0 .75rem}
 .nbbl-foot a:focus-visible{outline:3px solid #f6ee16;outline-offset:3px}
 @media (max-width:860px){.nbbl-foot .nf-shell{grid-template-columns:1fr;gap:2rem;width:calc(100% - 32px)}}
+/* Desktop: full-width rows - logo + About NBBL, then IMPORTANT INFORMATION, then links. Mobile keeps DOM order (About, links, Important Information). */
+@media (min-width:861px){
+.nbbl-foot .nf-shell{grid-template-columns:1fr;gap:0}
+.nbbl-foot .nf-main{display:contents}
+.nbbl-foot .nf-brand{justify-self:start}
+.nbbl-foot .nf-disc{order:2;margin-top:2.25rem;padding-top:2.25rem;border-top:1px solid rgba(255,255,255,.14)}
+.nbbl-foot .nf-links{order:3;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.14)}
+}
 </style>
     <footer class="nbbl-foot">
       <div class="nf-shell">
-        <div>
+        <div class="nf-main">
           <a class="nf-brand" href="https://nobackboard.com"><img src="logo.png" alt="" width="46" height="46">NBBL</a>
           <section class="nf-about" aria-labelledby="nf-about-h">
             <h4 id="nf-about-h">About NBBL</h4>
