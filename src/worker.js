@@ -268,6 +268,30 @@ async function addHubSpotNote(env, email, html) {
   }
 }
 
+// Saves a survey response in the back office database (nbbl-backoffice, Surveys page) over the BACKOFFICE service
+// binding (wrangler.jsonc), with the shared secret BACKOFFICE_SURVEY_TOKEN (= SURVEY_INTAKE_TOKEN there).
+// Returns { saved: true, id } or { saved: false, status, error } and never throws.
+const AZMAGIC_SURVEY_SLUG = 'azmagic-2026-12';
+async function saveSurveyResponse(env, slug, body) {
+  if (!env.BACKOFFICE || !env.BACKOFFICE_SURVEY_TOKEN) return { saved: false, status: 0, error: 'back office not connected' };
+  try {
+    const r = await env.BACKOFFICE.fetch(`https://backoffice.nobackboard.com/intake/surveys/${encodeURIComponent(slug)}`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.BACKOFFICE_SURVEY_TOKEN}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      console.error('[survey] back office refused:', r.status, JSON.stringify(data).slice(0, 300));
+      return { saved: false, status: r.status, error: data.error || `HTTP ${r.status}` };
+    }
+    return { saved: true, id: data.id ?? null };
+  } catch (err) {
+    console.error('[survey] back office unreachable:', err && err.message ? err.message : err);
+    return { saved: false, status: 0, error: 'unreachable' };
+  }
+}
+
 async function handleAzMagicSurvey(request, env) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
@@ -287,7 +311,10 @@ async function handleAzMagicSurvey(request, env) {
   const email = surveyValue(body.email).slice(0, 254);
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'Name and a valid email are required.' }, 400);
   if (!surveyValue(body.overall) || !surveyValue(body.price_per_session)) return json({ error: 'Please answer the required questions.' }, 400);
-  if (!env.RESEND_API_KEY) return json({ error: 'Email service is not configured.' }, 500);
+  // The back office database is the record. A closed survey or a rejected answer goes back to the family as is.
+  const db = await saveSurveyResponse(env, AZMAGIC_SURVEY_SLUG, body);
+  if (db.status === 409) return json({ error: 'This survey is closed. Thank you for your interest!' }, 409);
+  if (db.status === 422) return json({ error: db.error }, 422);
 
   const rows = SURVEY_FIELDS.map(([k, label]) => [label, surveyValue(body[k])]).filter(([, v]) => v);
   const text = ['AZ Magic family survey (nobackboard.com/azmagic)', '', ...rows.map(([l, v]) => `${l}: ${v}`)].join('\n');
@@ -298,21 +325,30 @@ async function handleAzMagicSurvey(request, env) {
   const parsedTo = env.SURVEY_TO_EMAIL ? env.SURVEY_TO_EMAIL.split(',').map((s) => s.trim()).filter(Boolean) : [];
   const to = parsedTo.length > 0 ? parsedTo : SURVEY_DEFAULT_TO;
 
-  try {
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from: env.RESEND_FROM_EMAIL || DEFAULT_FROM,
-        to,
-        reply_to: email,
-        subject: `AZ Magic survey — ${name} (${surveyValue(body.price_per_session)})`,
-        text,
-      }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) return json({ error: data.message || 'Failed to send.' }, 500);
+  // The team email is a notice; the response counts once it is saved in the back office or the email went out.
+  let emailed = false;
+  if (env.RESEND_API_KEY) {
+    try {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          from: env.RESEND_FROM_EMAIL || DEFAULT_FROM,
+          to,
+          reply_to: email,
+          subject: `AZ Magic survey — ${name} (${surveyValue(body.price_per_session)})${db.saved ? '' : ' [NOT SAVED in back office]'}`,
+          text: text + (db.saved ? `\n\nSaved in the back office (Surveys) as response ${db.id}.` : `\n\nNot saved in the back office: ${db.error}.`),
+        }),
+      });
+      emailed = res.ok;
+      if (!res.ok) console.error('[azmagic-survey] Resend failed:', res.status, (await res.text()).slice(0, 300));
+    } catch (err) {
+      console.error('[azmagic-survey] Resend error:', err && err.message ? err.message : err);
+    }
+  }
+  if (!db.saved && !emailed) return json({ error: 'Failed to send. Please try again.' }, 500);
 
+  try {
     let hubspotSync = 'failed';
     try {
       await syncHubSpotForm(env, request, { name, email, message: '', hutk: getCookie(request, 'hubspotutk') });
@@ -321,7 +357,7 @@ async function handleAzMagicSurvey(request, env) {
       console.error('[azmagic-survey] HubSpot sync failed:', err && err.message ? err.message : err);
     }
     const hubspotNote = await addHubSpotNote(env, email, noteHtml);
-    return json({ ok: true, hubspotSync, hubspotNote });
+    return json({ ok: true, saved: db.saved, emailed, hubspotSync, hubspotNote });
   } catch (err) {
     return json({ error: (err && err.message) || 'Failed to send.' }, 500);
   }

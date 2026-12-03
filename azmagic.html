@@ -418,16 +418,16 @@
         if (!valid()) { status.textContent = 'A few required answers are missing.'; status.classList.add('is-err'); return; }
         btn.disabled = true; status.textContent = 'Sending…';
         fetch('/api/azmagic-survey', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(collect()) })
-            .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || 'Something went wrong.'); return j; }); })
+            .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var er = new Error(j.error || 'Something went wrong.'); er.status = r.status; throw er; } return j; }); })
             .then(function () {
                 try { localStorage.removeItem(KEY); } catch (e) {}
                 track('azmagic_survey_submit');
                 form.hidden = true;
                 var d = document.getElementById('survey-done'); d.classList.add('show'); d.focus();
             })
-            .catch(function () {
+            .catch(function (err) {
                 btn.disabled = false;
-                status.textContent = "Sorry, that didn't go through. Please try again in a moment.";
+                status.textContent = err && (err.status === 409 || err.status === 422) ? err.message : "Sorry, that didn't go through. Please try again in a moment.";
                 status.classList.add('is-err');
             });
     });

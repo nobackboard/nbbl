@@ -18,6 +18,10 @@
     // /llms.txt goes through src/worker.js so it gets text/plain + a 1-hour Cache-Control.
     "run_worker_first": ["/llms.txt"]
   },
+  // Survey responses are saved in the back office database (nbbl-backoffice Worker, same Cloudflare account) over this
+  // service binding, which skips Cloudflare Access. Secret: npx wrangler secret put BACKOFFICE_SURVEY_TOKEN
+  // (the same value as SURVEY_INTAKE_TOKEN on nbbl-backoffice).
+  "services": [{ "binding": "BACKOFFICE", "service": "nbbl-backoffice" }],
   "vars": {
     "RESEND_FROM_EMAIL": "members@nobackboard.com"
   }
