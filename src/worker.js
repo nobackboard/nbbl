@@ -192,6 +192,142 @@ async function handleContact(request, env) {
   }
 }
 
+// ---- /api/azmagic-survey: AZ Magic family survey (nobackboard.com/azmagic) ----
+// Emails the answers to the team, adds the family to HubSpot through the public form,
+// and (with HUBSPOT_PRIVATE_APP_TOKEN) attaches the full answers as a Note on the contact.
+// Recipients come from SURVEY_TO_EMAIL (comma-separated) or SURVEY_DEFAULT_TO.
+const SURVEY_DEFAULT_TO = ['helpkeepmymoney@gmail.com', 'mark@nobackboard.com'];
+const SURVEY_FIELDS = [
+  ['parent_name', 'Parent or guardian'],
+  ['email', 'Email'],
+  ['phone', 'Phone'],
+  ['athlete_names', 'Athlete(s)'],
+  ['age_group', 'Age group'],
+  ['tenure', 'Time at NBBL gym'],
+  ['overall', 'Overall rating (1–5)'],
+  ['rate_court', 'Court and rim quality'],
+  ['rate_coaching', 'Practice structure'],
+  ['rate_clean', 'Cleanliness'],
+  ['rate_safety', 'Safety and supervision'],
+  ['rate_access', 'Location, parking and check-in'],
+  ['rate_schedule', 'Practice times'],
+  ['no_backboard_effect', 'No-backboard effect'],
+  ['like_most', 'Likes most'],
+  ['improve', 'Could do better'],
+  ['interests', 'Extra session interests'],
+  ['price_per_session', 'Price per athlete per 2-hour session'],
+  ['sessions_per_week', 'Extra sessions per week'],
+  ['payment_pref', 'Payment preference'],
+  ['recommend', 'Would recommend (0–10)'],
+  ['founding_interest', 'Founding Member interest'],
+  ['comments', 'Other comments'],
+];
+
+function surveyValue(v) {
+  const list = Array.isArray(v) ? v : v == null ? [] : [v];
+  return list.map((x) => String(x).trim().slice(0, 2000)).filter(Boolean).join(', ');
+}
+
+async function addHubSpotNote(env, email, html) {
+  const token = env.HUBSPOT_PRIVATE_APP_TOKEN;
+  if (!token) return 'skipped';
+  const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
+  try {
+    const found = await fetch('https://api.hubapi.com/crm/v3/objects/contacts/search', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ filterGroups: [{ filters: [{ propertyName: 'email', operator: 'EQ', value: email }] }], limit: 1 }),
+    });
+    const fb = await found.json().catch(() => ({}));
+    let contactId = fb && fb.results && fb.results[0] && fb.results[0].id;
+    if (!contactId) {
+      const up = await fetch('https://api.hubapi.com/crm/v3/objects/contacts/batch/upsert', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ inputs: [{ idProperty: 'email', id: email, properties: {} }] }),
+      });
+      const ub = await up.json().catch(() => ({}));
+      contactId = ub && ub.results && ub.results[0] && ub.results[0].id;
+    }
+    if (!contactId) return 'failed';
+    const nr = await fetch('https://api.hubapi.com/crm/v3/objects/notes', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        properties: { hs_timestamp: new Date().toISOString(), hs_note_body: html },
+        associations: [{ to: { id: contactId }, types: [{ associationCategory: 'HUBSPOT_DEFINED', associationTypeId: 202 }] }],
+      }),
+    });
+    if (!nr.ok) {
+      console.error('[azmagic-survey] HubSpot note failed:', nr.status, (await nr.text()).slice(0, 500));
+      return 'failed';
+    }
+    return 'ok';
+  } catch (err) {
+    console.error('[azmagic-survey] HubSpot note error:', err && err.message ? err.message : err);
+    return 'failed';
+  }
+}
+
+async function handleAzMagicSurvey(request, env) {
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+  if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+
+  let body;
+  try {
+    const raw = await request.text();
+    if (raw.length > 50000) return json({ error: 'Too large.' }, 413);
+    body = raw ? JSON.parse(raw) : {};
+  } catch {
+    return json({ error: 'Invalid JSON body.' }, 400);
+  }
+  if (!body || typeof body !== 'object') body = {};
+  if (surveyValue(body._gotcha)) return json({ ok: true });
+
+  const name = surveyValue(body.parent_name).slice(0, 100);
+  const email = surveyValue(body.email).slice(0, 254);
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'Name and a valid email are required.' }, 400);
+  if (!surveyValue(body.overall) || !surveyValue(body.price_per_session)) return json({ error: 'Please answer the required questions.' }, 400);
+  if (!env.RESEND_API_KEY) return json({ error: 'Email service is not configured.' }, 500);
+
+  const rows = SURVEY_FIELDS.map(([k, label]) => [label, surveyValue(body[k])]).filter(([, v]) => v);
+  const text = ['AZ Magic family survey (nobackboard.com/azmagic)', '', ...rows.map(([l, v]) => `${l}: ${v}`)].join('\n');
+  const noteHtml =
+    '<p><strong>AZ Magic family survey (nobackboard.com/azmagic)</strong></p><p>' +
+    rows.map(([l, v]) => `${escapeHtml(l)}: ${escapeHtml(v)}`).join('<br>') + '</p>';
+
+  const parsedTo = env.SURVEY_TO_EMAIL ? env.SURVEY_TO_EMAIL.split(',').map((s) => s.trim()).filter(Boolean) : [];
+  const to = parsedTo.length > 0 ? parsedTo : SURVEY_DEFAULT_TO;
+
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: env.RESEND_FROM_EMAIL || DEFAULT_FROM,
+        to,
+        reply_to: email,
+        subject: `AZ Magic survey — ${name} (${surveyValue(body.price_per_session)})`,
+        text,
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) return json({ error: data.message || 'Failed to send.' }, 500);
+
+    let hubspotSync = 'failed';
+    try {
+      await syncHubSpotForm(env, request, { name, email, message: '', hutk: getCookie(request, 'hubspotutk') });
+      hubspotSync = 'ok';
+    } catch (err) {
+      console.error('[azmagic-survey] HubSpot sync failed:', err && err.message ? err.message : err);
+    }
+    const hubspotNote = await addHubSpotNote(env, email, noteHtml);
+    return json({ ok: true, hubspotSync, hubspotNote });
+  } catch (err) {
+    return json({ error: (err && err.message) || 'Failed to send.' }, 500);
+  }
+}
+
 // ---- /api/youtube-shorts: latest Shorts from @nobackboards for the homepage Watch section ----
 // YouTube's public "Shorts" uploads playlist = "UUSH" + channel ID without its "UC" prefix.
 // Its RSS feed needs no API key and lists the newest Shorts first (up to 15).
@@ -258,6 +394,16 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/contact') return handleContact(request, env);
     if (url.pathname === '/api/youtube-shorts') return handleYouTubeShorts(request, ctx);
+    if (url.pathname === '/api/azmagic-survey') return handleAzMagicSurvey(request, env);
+    // AZ Magic family survey page: nobackboard.com/azmagic
+    if (url.pathname === '/azmagic' || url.pathname === '/azmagic/') {
+      const r = await env.ASSETS.fetch(new Request(new URL('/azmagic.html', url), request));
+      const h = new Headers(r.headers);
+      h.set('Content-Type', 'text/html; charset=utf-8');
+      h.set('Cache-Control', 'public, max-age=0, must-revalidate');
+      h.set('Strict-Transport-Security', 'max-age=63072000');
+      return new Response(r.body, { status: r.status, headers: h });
+    }
     // AI discovery file (llmstxt.org). Served from the static llms.txt asset with explicit headers.
     if (url.pathname === '/llms.txt') {
       const r = await env.ASSETS.fetch(new Request(new URL('/llms.txt', url), request));
