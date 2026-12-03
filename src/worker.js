@@ -196,7 +196,7 @@ async function handleContact(request, env) {
 // Emails the answers to the team, adds the family to HubSpot through the public form,
 // and (with HUBSPOT_PRIVATE_APP_TOKEN) attaches the full answers as a Note on the contact.
 // Recipients come from SURVEY_TO_EMAIL (comma-separated) or SURVEY_DEFAULT_TO.
-const SURVEY_DEFAULT_TO = ['helpkeepmymoney@gmail.com', 'mark@nobackboard.com'];
+const SURVEY_DEFAULT_TO = ['members@nobackboard.com'];
 const SURVEY_FIELDS = [
   ['parent_name', 'Parent or guardian'],
   ['email', 'Email'],
