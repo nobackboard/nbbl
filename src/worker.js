@@ -219,7 +219,6 @@ const SURVEY_FIELDS = [
   ['sessions_per_week', 'Extra sessions per week'],
   ['payment_pref', 'Payment preference'],
   ['recommend', 'Would recommend (0–10)'],
-  ['founding_interest', 'Founding Member interest'],
   ['comments', 'Other comments'],
 ];
 
