@@ -215,7 +215,7 @@ const SURVEY_FIELDS = [
   ['like_most', 'Likes most'],
   ['improve', 'Could do better'],
   ['interests', 'Extra session interests'],
-  ['price_per_session', 'Price per athlete per 2-hour session'],
+  ['price_per_session', 'Price per athlete per 90-minute session'],
   ['sessions_per_week', 'Extra sessions per week'],
   ['payment_pref', 'Payment preference'],
   ['recommend', 'Would recommend (0–10)'],
