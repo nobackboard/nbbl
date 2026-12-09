@@ -1,7 +1,8 @@
 // nbbl-site Worker: static assets (ASSETS binding) + /api/contact port of nobackboard/nbbl api/contact.js
 const HUBSPOT_DEFAULT_PORTAL_ID = '247117755';
 const HUBSPOT_DEFAULT_FORM_GUID = 'e51254fe-9f3f-4de3-93b9-875abb686ba7';
-const DEFAULT_TO = ['helpkeepmymoney@gmail.com', 'marknobackboard@gmail.com'];
+// Every contact-form submission is emailed here.
+const CONTACT_TO = ['members@nobackboard.com'];
 const DEFAULT_FROM = 'NBBL Website <contact@thecpi.network>';
 
 const CORS = {
@@ -157,10 +158,7 @@ async function handleContact(request, env) {
   if (!name || !email) return json({ error: 'Name and email are required.' }, 400);
   if (!env.RESEND_API_KEY) return json({ error: 'Email service is not configured.' }, 500);
 
-  const parsedTo = env.CONTACT_TO_EMAIL
-    ? env.CONTACT_TO_EMAIL.split(',').map((s) => s.trim()).filter(Boolean)
-    : [];
-  const to = parsedTo.length > 0 ? parsedTo : DEFAULT_TO;
+  const to = CONTACT_TO;
   const text = [`Name: ${name}`, `Email: ${email}`, '', 'Message:', message || '(none)'].join('\n');
 
   try {
