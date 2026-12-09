@@ -990,11 +990,7 @@
                     });
                 })
                 .then(function (data) {
-                    var msg = 'Thanks — we received your message.';
-                    if (data && data.ccSync === 'failed') {
-                        msg += ' If you expected to join our email list, try again later or email us from the address you used.';
-                    }
-                    statusEl.textContent = msg;
+                    statusEl.textContent = 'Thanks — we received your message.';
                     statusEl.classList.add('is-ok');
                     if (typeof window.trackEvent === 'function') {
                         window.trackEvent('waitlist_submit', { form: 'join_the_movement' });
