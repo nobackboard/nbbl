@@ -199,6 +199,117 @@
         }
         .nav-mobile-panel .nav-mobile-gym:hover { background: rgba(255, 229, 0, 0.12); color: #FFE500; }
         body.nav-menu-open { overflow: hidden; }
+
+        @media (max-width: 767px) { #pillar-carousel-prev, #pillar-carousel-next { top: 26%; } .pillar-carousel-slide img { max-height: none; width: 100%; } #the-ecosystem picture > img[src="NBBL.png"] { max-width: 420px; margin: 0 auto; } }
+        @media (max-width: 767px) { picture > img[src^="Gym Annoucement"] { max-width: 420px; margin: 0 auto; } }
+        /* ---- Promo banner ---- */
+        .academy-bar { position: absolute; top: 100%; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 40px; padding: .45rem 1rem; background: #FFE500; color: #0A0A0A; font-weight: 800; font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; text-align: center; line-height: 1.2; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+        .academy-bar { z-index: 1; }
+        .nav-mobile-panel { z-index: 2; }
+        .academy-bar:hover { background: #fff27a; }
+        .academy-bar:focus-visible { outline: 2px solid #E70910; outline-offset: -4px; }
+        .academy-bar .ab-new { background: #E70910; color: #fff; padding: .2rem .45rem; border-radius: .25rem; font-size: .6875rem; letter-spacing: .08em; }
+        .academy-bar .ab-go { white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+        .academy-bar .ab-long { display: none; }
+        @media (max-width: 767px) { .academy-bar { font-size: .72rem; gap: .45rem; padding: .45rem .75rem; } }
+        @media (min-width: 768px) { .academy-bar .ab-long { display: inline; } .academy-bar .ab-short { display: none; } }
+        body #top { padding-top: calc(7rem + 40px); }
+        @media (min-width: 768px) { body #top { padding-top: calc(8rem + 40px); } }
+        .scroll-mt-24 { scroll-margin-top: calc(6rem + 40px) !important; }
+        /* ---- Members Portal funnel ---- */
+        /* Desktop nav link only where the bar has room; below 1440px it lives in the hamburger panel */
+        .nav-members { display: none; }
+        @media (min-width: 1440px) { .nav-members { display: inline; } }
+        .portal-hero { margin-top: 2rem; display: flex; flex-direction: column; align-items: center; gap: .6rem; text-align: center; }
+        .portal-link { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.4rem; border: 2px solid #FFE500; color: #FFE500; border-radius: 9999px; font-weight: 800; font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; transition: background .2s ease; }
+        .portal-link:hover { background: rgba(255,229,0,.12); }
+        .portal-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+        .portal-sub { font-size: .8125rem; color: #9ca3af; letter-spacing: .02em; }
+        .portal-card { margin-bottom: 4rem; padding: 2rem 1.5rem; border-radius: 1.25rem; border: 1px solid rgba(255,229,0,.35); background: linear-gradient(135deg, rgba(231,9,16,.14), rgba(255,229,0,.05)); }
+        @media (min-width: 768px) { .portal-card { padding: 2.75rem 3rem; } }
+        .portal-card .ap-kicker { display: inline-block; background: #E70910; color: #fff; font-weight: 800; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; padding: .35rem .6rem; border-radius: .25rem; }
+        .portal-card h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1; margin: 1rem 0 1rem; }
+        .portal-card h2 span { color: #FFE500; }
+        .portal-card .portal-body { color: #d1d5db; font-size: 1.125rem; line-height: 1.65; max-width: 44rem; }
+        .portal-ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+        .portal-btn { display: inline-flex; align-items: center; padding: .9rem 1.4rem; border-radius: 9999px; font-weight: 800; font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; transition: background .2s ease, color .2s ease; }
+        .portal-btn.red { background: #E70910; color: #fff; }
+        .portal-btn.red:hover { background: #ff2a33; }
+        .portal-btn.gold { border: 2px solid #FFE500; color: #FFE500; }
+        .portal-btn.gold:hover { background: rgba(255,229,0,.12); }
+        .portal-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+        @media (max-width: 479px) { .portal-btn { font-size: .78rem; letter-spacing: .05em; padding: .85rem 1.1rem; } }
+        .portal-note { margin-top: 1.25rem; font-size: .8125rem; line-height: 1.55; color: #9ca3af; max-width: 44rem; }
+        .portal-more { margin-top: 3rem; text-align: center; }
+        .portal-more a { color: #FFE500; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: .875rem; text-decoration: underline; text-underline-offset: 4px; }
+        .portal-more a:hover { color: #fff; }
+        /* ---- YouTube Shorts row: swipe on phones/tablets, 5 across on desktop ---- */
+        .yt-shorts { display: grid; grid-auto-flow: column; grid-auto-columns: 68%; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; -webkit-overflow-scrolling: touch; }
+        @media (min-width: 640px) { .yt-shorts { grid-auto-columns: 38%; } }
+        @media (min-width: 1024px) { .yt-shorts { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; } }
+        .yt-short { scroll-snap-align: start; aspect-ratio: 9 / 16; border-radius: 1rem; overflow: hidden; }
+        .yt-short iframe { display: block; width: 100%; height: 100%; border: 0; }
+        /* ---- Members Portal hero (ported from members.nobackboard.com) ---- */
+        .mh { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 92svh; overflow: hidden; }
+        @media (min-width: 768px) { .mh { align-items: center; } }
+        .mh-bg { position: absolute; inset: 0; z-index: -2; }
+        .mh-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; }
+        /* Phones: frame the rim in the middle of the screen */
+        @media (max-width: 767px) { .mh-bg img { object-position: 6% 30%; } }
+        .mh-shade { position: absolute; inset: 0; z-index: -1; }
+        .mh-shade.v { background: linear-gradient(0deg, #050505 0%, rgba(5,5,5,0.25) 45%, rgba(5,5,5,0.6) 100%); }
+        .mh-shade.h { background: linear-gradient(90deg, rgba(5,5,5,0.85) 0%, rgba(5,5,5,0.35) 45%, transparent 70%); }
+        .mh-inner { width: 100%; max-width: 72rem; margin: 0 auto; padding: 9rem 1rem 4rem; display: flex; flex-direction: column; }
+        @media (min-width: 768px) { .mh-inner { padding-top: 8rem; } }
+        .mh-copy { display: contents; }
+        .mh-eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #E70910; }
+        .mh-title { container-type: inline-size; margin-top: 1rem; max-width: 48rem; line-height: .95; white-space: nowrap; color: #FFE500; font-weight: 700; filter: drop-shadow(0 2px 18px rgba(0,0,0,.85)); }
+        .mh-title .l1 { display: block; font-size: 8.4cqw; line-height: 1; }
+        .mh-title .l2 { display: block; font-size: 15.7cqw; }
+        @media (min-width: 640px) { .mh-title .l2 { font-size: 4.5rem; } }
+        @media (min-width: 1024px) { .mh-title .l1 { text-align: center; } .mh-title .l2 { font-size: 6rem; } .mh.has-clip .mh-title .l2 { font-size: 4.5rem; } }
+        .mh-sub { order: 2; margin-top: 1.5rem; max-width: 36rem; font-size: 1.125rem; line-height: 1.6; color: #e5e7eb; text-shadow: 0 1px 12px rgba(0,0,0,.9); }
+        .mh-ctas { order: 2; margin-top: 2.5rem; display: flex; flex-direction: column; gap: .75rem; }
+        @media (min-width: 640px) { .mh-ctas { flex-direction: row; } }
+        .mh-btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; padding: .8rem 1.6rem; font-weight: 700; font-size: .8125rem; line-height: 1.1; letter-spacing: .06em; text-transform: uppercase; text-align: center; transition: background-color .15s ease, border-color .15s ease, opacity .15s ease; }
+        .mh-btn:focus-visible { outline: 2px solid #E70910; outline-offset: 3px; }
+        .mh-btn.red { background: #E70910; color: #fff; }
+        .mh-btn.red:hover { background: #ff2a2f; }
+        .mh-btn.yellow { background: #FFE500; color: #050505; }
+        .mh-btn.yellow:hover { opacity: .9; }
+        .mh-btn.ghost { border: 1px solid rgba(255,255,255,.35); color: #fff; background: rgba(0,0,0,.3); backdrop-filter: blur(8px); }
+        .mh-btn.ghost:hover { border-color: #E70910; }
+        .mh-btn.sm { padding: .55rem 1.1rem; font-size: .75rem; white-space: nowrap; }
+        .mh-signin { order: 2; margin-top: 1.25rem; font-size: .875rem; color: #e5e7eb; }
+        .mh-signin a { font-weight: 700; color: #fff; text-decoration: underline; text-decoration-color: #E70910; text-underline-offset: 4px; }
+        .mh-clip { order: 1; margin-top: 2rem; }
+        .mh-clip[hidden] { display: none; }
+        @media (min-width: 1024px) {
+            .mh.has-clip .mh-inner { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); align-items: center; gap: 3rem; }
+            .mh-copy { display: block; }
+            .mh-sub, .mh-ctas, .mh-signin, .mh-clip { order: 0; }
+            .mh-clip { margin-top: 0; }
+        }
+        .mh-frame { position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; border-radius: 1rem; border: 1px solid rgba(255,255,255,.15); background: #000; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+        .mh-frame.is-ended { aspect-ratio: 1 / 1; }
+        @media (min-width: 640px) { .mh-frame.is-ended { aspect-ratio: 16 / 9; } }
+        .mh-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .mh-play { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(0deg, rgba(0,0,0,.7), rgba(0,0,0,.1) 50%, rgba(0,0,0,.2)); cursor: pointer; border: 0; color: #fff; }
+        .mh-play-dot { display: flex; align-items: center; justify-content: center; width: 5rem; height: 5rem; border-radius: 9999px; background: #E70910; box-shadow: 0 0 0 8px rgba(231,9,16,.25); transition: transform .15s ease, background-color .15s ease; }
+        .mh-play:hover .mh-play-dot { transform: scale(1.05); background: #ff2a2f; }
+        .mh-play-label { position: absolute; left: 0; right: 0; bottom: 0; padding: 1rem; text-align: left; font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #FFE500; }
+        .mh-end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-y: auto; padding: 1.25rem; text-align: center; background: rgba(0,0,0,.85); backdrop-filter: blur(4px); }
+        @media (min-width: 640px) { .mh-end { padding: 2rem; } }
+        .mh-end[hidden], .mh-play[hidden] { display: none; }
+        .mh-end .k { font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #FFE500; }
+        .mh-end h3 { margin-top: .5rem; font-size: 1.875rem; line-height: 1; color: #fff; outline: none; }
+        @media (min-width: 640px) { .mh-end h3 { font-size: 2.25rem; } }
+        .mh-end p.b { margin-top: .75rem; max-width: 28rem; font-size: .875rem; color: #e5e7eb; }
+        @media (min-width: 640px) { .mh-end p.b { font-size: 1rem; } }
+        .mh-end .ctas { margin-top: 1.25rem; display: flex; flex-direction: column; gap: .5rem; }
+        @media (min-width: 640px) { .mh-end .ctas { flex-direction: row; gap: .75rem; } }
+        .mh-replay { margin-top: 1rem; font-size: .875rem; font-weight: 700; color: #9ca3af; text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 4px; background: none; border: 0; cursor: pointer; }
+        .mh-replay:hover { color: #fff; }
     </style>
 </head>
 <body>
@@ -217,6 +328,7 @@
                     <a href="#the-tech" class="hover:text-[#E70910] transition whitespace-nowrap">The Tech</a>
                     <a href="#the-gym" class="hover:text-[#E70910] transition whitespace-nowrap">The Gym</a>
                     <a href="#watch" class="hover:text-[#E70910] transition whitespace-nowrap">Watch</a>
+                    <a href="https://members.nobackboard.com/" data-portal-placement="nav" class="nav-members hover:text-[#E70910] transition whitespace-nowrap">Members</a>
                     <a href="#stay-in-touch" class="hover:text-[#E70910] transition whitespace-nowrap">Get Updates</a>
                 </div>
                 <button type="button" id="nav-menu-btn" class="nav-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-panel">
@@ -232,13 +344,107 @@
             <a href="#the-tech">The Tech</a>
             <a href="#the-gym">The Gym</a>
             <a href="#watch">Watch</a>
+            <a href="https://members.nobackboard.com/" data-portal-placement="nav_mobile">Members Portal</a>
             <a href="#stay-in-touch">Get Updates</a>
             <a href="https://nobackboardbasketballgym.com/" target="_blank" rel="noopener noreferrer" class="nav-mobile-gym">Explore the Gilbert Gym</a>
         </div>
+        <a href="https://members.nobackboard.com/" class="academy-bar" data-portal-placement="promo_bar">
+            <span class="ab-new">New</span>
+            <span class="ab-long">Members Portal beta · Watch NBBL highlights free with a fan account</span>
+            <span class="ab-short">Watch highlights free</span>
+            <span class="ab-go">Watch →</span>
+        </a>
     </nav>
 
+    <!-- Members Portal hero (same as members.nobackboard.com) -->
+    <section id="top" class="mh" aria-labelledby="mh-title">
+        <picture class="mh-bg">
+            <source media="(max-width: 767px)" srcset="members-hero-sm.webp">
+            <img src="members-hero.webp" alt="A player dunks on the NBBL no-backboard rim at the Gilbert PlayCenter" fetchpriority="high">
+        </picture>
+        <div class="mh-shade v" aria-hidden="true"></div>
+        <div class="mh-shade h" aria-hidden="true"></div>
+        <div class="mh-inner">
+            <div class="mh-copy">
+                <p class="mh-eyebrow">Swish. Speed. Skill.</p>
+                <h2 id="mh-title" class="mh-title">
+                    <span class="l1">No Backboard Basketball</span>
+                    <span class="l2">Watch it here.</span>
+                </h2>
+                <p class="mh-sub">Highlights, full sessions from the Gilbert PlayCenter, and the story of the league as it happens.</p>
+                <div class="mh-ctas">
+                    <a href="https://members.nobackboard.com/signin" class="mh-btn red" data-portal-placement="home_hero_watch_free">Watch free</a>
+                    <a href="https://nobackboard.com/founding" class="mh-btn ghost">Become a founding member</a>
+                </div>
+                <p class="mh-signin">Already a founding member? <a href="https://members.nobackboard.com/signin" data-portal-placement="home_hero_signin">Sign in with the email you joined with.</a></p>
+            </div>
+            <figure id="mh-clip" class="mh-clip" hidden>
+                <div class="mh-frame">
+                    <video id="mh-video" playsinline preload="metadata" controlslist="nodownload" aria-label="NBBL highlight"></video>
+                    <button type="button" id="mh-play" class="mh-play" aria-label="Play highlight">
+                        <span class="mh-play-dot"><svg viewBox="0 0 24 24" aria-hidden="true" width="36" height="36" style="margin-left:4px;fill:#fff"><path d="M8 5.5v13a1 1 0 0 0 1.53.85l10.2-6.5a1 1 0 0 0 0-1.7L9.53 4.65A1 1 0 0 0 8 5.5Z"/></svg></span>
+                        <span class="mh-play-label">Watch the highlight</span>
+                    </button>
+                    <div id="mh-end" class="mh-end" role="region" aria-label="Become a member" hidden>
+                        <p class="k">That was just the highlight</p>
+                        <h3 id="mh-end-heading" tabindex="-1">Watch the whole game</h3>
+                        <p class="b">Founding members get the full game and every highlight from the Gilbert PlayCenter as soon as it drops. Fans (free accounts) get to watch this full game for a limited time.</p>
+                        <div class="ctas">
+                            <a href="https://nobackboard.com/founding" class="mh-btn yellow sm">Become a founding member</a>
+                            <a href="https://members.nobackboard.com/signin" class="mh-btn ghost sm" data-portal-placement="home_hero_clip_fan">Get a free account</a>
+                        </div>
+                        <button type="button" id="mh-replay" class="mh-replay">Watch the highlight again</button>
+                    </div>
+                </div>
+            </figure>
+        </div>
+    </section>
+    <script>
+    (function () {
+        // The highlight an admin picked on members.nobackboard.com/admin. If none is set (404) the clip stays hidden.
+        var base = 'https://members.nobackboard.com/api/home-clip';
+        var v = Math.floor(Date.now() / 600000); // refresh the cached poster every 10 minutes
+        var hero = document.getElementById('top');
+        var fig = document.getElementById('mh-clip');
+        var video = document.getElementById('mh-video');
+        var playBtn = document.getElementById('mh-play');
+        var end = document.getElementById('mh-end');
+        var frame = fig.querySelector('.mh-frame');
+        function track(name) { try { if (window.trackEvent) window.trackEvent(name, { event_category: 'home_clip', site: 'nobackboard.com' }); } catch (e) {} }
+        function hide() { fig.hidden = true; hero.classList.remove('has-clip'); }
+        function show() { fig.hidden = false; hero.classList.add('has-clip'); }
+        // Show the player as soon as the clip's poster loads (iPhones often skip preloading video, so don't wait on that).
+        var probe = new Image();
+        probe.onload = show;
+        probe.src = base + '/poster?v=' + v;
+        video.addEventListener('loadedmetadata', show, { once: true });
+        video.addEventListener('error', hide);
+        video.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+        function play() {
+            end.hidden = true; frame.classList.remove('is-ended');
+            video.currentTime = 0;
+            var p = video.play(); if (p && p.catch) p.catch(hide);
+        }
+        video.addEventListener('play', function () {
+            if (!video.controls) track('home_clip_play');
+            playBtn.hidden = true; end.hidden = true; video.controls = true;
+        });
+        video.addEventListener('ended', function () {
+            if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+            if (video.webkitExitFullscreen) { try { video.webkitExitFullscreen(); } catch (e) {} }
+            video.controls = false; frame.classList.add('is-ended'); end.hidden = false;
+            document.getElementById('mh-end-heading').focus();
+            track('home_clip_complete');
+        });
+        playBtn.addEventListener('click', play);
+        document.getElementById('mh-replay').addEventListener('click', function () { track('home_clip_replay'); play(); });
+        video.poster = base + '/poster?v=' + v;
+        video.src = base + '?v=' + v;
+    })();
+    </script>
+
     <!-- Hero Section -->
-    <header id="top" class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden text-white px-6 pt-28 pb-16 md:pt-32 md:pb-20">
+    <header id="league" class="relative flex flex-col items-center justify-center overflow-hidden text-white px-6 py-16 md:py-20">
         <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&q=80&w=2000" class="absolute inset-0 w-full h-full object-cover opacity-60" alt="Basketball court background">
         <div class="absolute inset-0 hero-gradient" aria-hidden="true"></div>
 
@@ -262,12 +468,16 @@
             </div>
 
             <a href="https://nobackboardbasketballgym.com/" target="_blank" rel="noopener noreferrer" class="block mt-10 md:mt-12 w-full rounded-xl overflow-hidden hover:opacity-95 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E70910]">
-                <img src="Gym Annoucement Updated.png" alt="NBBL Showcase Gym in Gilbert, Arizona is now open. Training, content, community, opportunity." width="1600" height="900" class="w-full h-auto" decoding="async">
+                <picture><source media="(max-width: 767px)" srcset="gym-open-1-mobile.webp" width="1080" height="1620"><img src="Gym Annoucement Updated.png" alt="NBBL Showcase Gym in Gilbert, Arizona is now open. Training, content, community, opportunity." width="1600" height="900" class="w-full h-auto" decoding="async"></picture>
             </a>
 
             <p class="hero-intro mt-10 md:mt-14 max-w-4xl mx-auto text-center text-lg md:text-xl lg:text-2xl text-gray-200 font-light leading-relaxed">
                 <span class="inline font-bold tracking-tighter text-white">NB<span class="text-[#E70910]">BL</span></span> is a next-generation basketball skills development and media platform that delivers an immersive fan experience by combining competitive play, digital content, and athlete-driven monetization into a unified sports ecosystem.
             </p>
+            <div class="portal-hero">
+                <a href="https://members.nobackboard.com/" class="portal-link" data-portal-placement="hero"><span aria-hidden="true">▶</span> Watch highlights</a>
+                <p class="portal-sub">Free with a fan account · Members Portal beta</p>
+            </div>
         </div>
     </header>
 
@@ -296,22 +506,22 @@
     <section id="the-ecosystem" class="py-12 md:py-20 px-6 max-w-7xl mx-auto scroll-mt-24" aria-label="The Ecosystem">
         <h2 class="text-5xl md:text-6xl mb-10 md:mb-14 text-center md:text-left">The Ecosystem</h2>
         <div class="flex justify-center mb-8 md:mb-12">
-            <img src="NBBL.png" alt="No Backboard Basketball League" width="1200" height="400" class="w-full max-w-4xl h-auto object-contain" loading="lazy" decoding="async">
+            <picture><source media="(max-width: 767px)" srcset="nbbl-league-mobile.webp" width="1080" height="1350"><img src="NBBL.png" alt="No Backboard Basketball League" width="1200" height="400" class="w-full max-w-4xl h-auto object-contain" loading="lazy" decoding="async"></picture>
         </div>
         <div class="relative max-w-4xl mx-auto outline-none" id="pillar-carousel" role="region" aria-roledescription="carousel" aria-label="The Ecosystem pillars carousel" tabindex="0">
             <div class="pillar-carousel-viewport glass border border-white/10">
                 <div class="pillar-carousel-track" id="pillar-carousel-track">
                     <div class="pillar-carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
-                        <img src="Pillar1.png" alt="Pillar 1" width="400" height="400" loading="lazy" decoding="async">
+                        <picture><source media="(max-width: 767px)" srcset="pillar1-mobile.webp" width="1080" height="1350"><img src="Pillar1.png" alt="Pillar 01: The Athlete. Develop skill and brand; monetize performance and content; build long-term value and equity." width="400" height="400" loading="lazy" decoding="async"></picture>
                     </div>
                     <div class="pillar-carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
-                        <img src="Pillar2.png" alt="Pillar 2" width="400" height="400" loading="lazy" decoding="async">
+                        <picture><source media="(max-width: 767px)" srcset="pillar2-mobile.webp" width="1080" height="1350"><img src="Pillar2.png" alt="Pillar 02: The Coach and Trainer. Deliver elite training and development; build a scalable, sovereign business; monetize expertise beyond an hourly wage." width="400" height="400" loading="lazy" decoding="async"></picture>
                     </div>
                     <div class="pillar-carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
-                        <img src="Pillar3.png" alt="Pillar 3" width="400" height="400" loading="lazy" decoding="async">
+                        <picture><source media="(max-width: 767px)" srcset="pillar3-mobile.webp" width="1080" height="1350"><img src="Pillar3.png" alt="Pillar 03: The Creator. Capture and distribute premium content; build independent media assets; own and scale the media output." width="400" height="400" loading="lazy" decoding="async"></picture>
                     </div>
                     <div class="pillar-carousel-slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
-                        <img src="Pillar4.png" alt="Pillar 4" width="400" height="400" loading="lazy" decoding="async">
+                        <picture><source media="(max-width: 767px)" srcset="pillar4-mobile.webp" width="1080" height="1350"><img src="Pillar4.png" alt="Pillar 04: The Fan and Investor. Support the ecosystem, participate in growth, access economic upside, through the ecosystem flywheel of athlete, coach, creator and fan." width="400" height="400" loading="lazy" decoding="async"></picture>
                     </div>
                 </div>
             </div>
@@ -358,7 +568,7 @@
                     </div>
                     <p>NBBL has secured its first physical operating location in Gilbert, Arizona. The <strong class="text-gray-200 font-semibold">7,000+ square foot facility</strong> at <strong class="text-gray-200 font-semibold">Eduprize Charter School</strong> becomes the first physical node in NBBL's distributed basketball infrastructure network. The gym is now accepting teams and clubs to schedule trainings at <a href="https://nobackboardbasketballgym.com/" class="text-[#E70910] hover:underline" target="_blank" rel="noopener noreferrer">nobackboardbasketballgym.com</a>.</p>
                     <a href="https://nobackboardbasketballgym.com/" target="_blank" rel="noopener noreferrer" class="block rounded-xl overflow-hidden hover:opacity-95 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E70910]">
-                        <img src="Gym Annoucement 2 Updated.png" alt="NBBL Showcase Gym in Gilbert, Arizona is now open. Training, content, community, opportunity." width="1600" height="900" class="w-full h-auto rounded-xl" decoding="async">
+                        <picture><source media="(max-width: 767px)" srcset="gym-open-2-mobile.webp" width="1080" height="1620"><img src="Gym Annoucement 2 Updated.png" alt="NBBL Showcase Gym in Gilbert, Arizona is now open. Training, content, community, opportunity." width="1600" height="900" class="w-full h-auto rounded-xl" decoding="async"></picture>
                     </a>
                     <p>The gym includes:</p>
                     <ul class="list-disc list-outside space-y-2 pl-5 marker:text-[#E70910]">
@@ -413,58 +623,84 @@
                     <iframe src="https://www.youtube.com/embed/8Yh0daaJOg4?rel=0&modestbranding=1" title="NBBL — The Gym" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
                 <a href="https://nobackboardbasketballgym.com/" target="_blank" rel="noopener noreferrer" class="block max-w-3xl mx-auto rounded-2xl overflow-hidden hover:opacity-95 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E70910]">
-                    <img src="Gym Annoucement 3 Updated.png" alt="Get ready for Gilbert — the NBBL Showcase Gym is now open. Training, content, community, opportunity." width="1600" height="900" class="w-full h-auto" decoding="async">
+                    <picture><source media="(max-width: 767px)" srcset="gym-open-3-mobile.webp" width="1080" height="1620"><img src="Gym Annoucement 3 Updated.png" alt="Get ready for Gilbert — the NBBL Showcase Gym is now open. Training, content, community, opportunity." width="1600" height="900" class="w-full h-auto" decoding="async"></picture>
                 </a>
             </div>
     </section>
 
-    <!-- Content Feed: TikTok & Instagram -->
+    <!-- Content Feed: YouTube Shorts -->
     <section id="watch" class="py-20 bg-[#0A0A0A] scroll-mt-24">
         <div class="max-w-7xl mx-auto px-6">
-            <h2 class="text-5xl mb-4">Trending on the Court</h2>
-            <p class="text-gray-400 mb-12 max-w-2xl">Latest from <a href="https://www.tiktok.com/@nobackboards" class="text-[#E70910] hover:underline" target="_blank" rel="noopener noreferrer">@nobackboards</a> on TikTok and Instagram.</p>
-
-            <h3 class="text-3xl mb-2">TikTok</h3>
-            <p class="text-gray-400 mb-8">@nobackboards</p>
-            <div class="tiktok-grid mb-20">
-                <div class="glass rounded-xl tiktok-card">
-                    <iframe class="tiktok-player-iframe" src="https://www.tiktok.com/player/v1/6813157839008419078?autoplay=0&amp;music_info=0&amp;description=0&amp;rel=0" title="TikTok @nobackboards" allow="fullscreen" loading="lazy"></iframe>
+            <div class="portal-card" aria-labelledby="portal-heading">
+                <span class="ap-kicker">Members Portal · Beta</span>
+                <h2 id="portal-heading">Watch highlights and <span>full-length replays</span></h2>
+                <p class="portal-body">Create a free fan account to watch weekly highlights and learn how No Backboard Basketball is played. Founding Members can also watch full-length replays of every Gilbert PlayCenter livestream.</p>
+                <div class="portal-ctas">
+                    <a href="https://members.nobackboard.com/" class="portal-btn red" data-portal-placement="watch_section">Watch highlights →</a>
+                    <a href="https://members.nobackboard.com/" class="portal-btn gold" data-portal-placement="watch_section_signin">Founding Members: sign in</a>
                 </div>
-                <div class="glass rounded-xl tiktok-card">
-                    <iframe class="tiktok-player-iframe" src="https://www.tiktok.com/player/v1/7010411538599120133?autoplay=0&amp;music_info=0&amp;description=0&amp;rel=0" title="TikTok @nobackboards" allow="fullscreen" loading="lazy"></iframe>
-                </div>
-                <div class="glass rounded-xl tiktok-card">
-                    <iframe class="tiktok-player-iframe" src="https://www.tiktok.com/player/v1/6813916203912891654?autoplay=0&amp;music_info=0&amp;description=0&amp;rel=0" title="TikTok @nobackboards" allow="fullscreen" loading="lazy"></iframe>
-                </div>
-                <div class="glass rounded-xl tiktok-card">
-                    <iframe class="tiktok-player-iframe" src="https://www.tiktok.com/player/v1/7031899728308849966?autoplay=0&amp;music_info=0&amp;description=0&amp;rel=0" title="TikTok @nobackboards" allow="fullscreen" loading="lazy"></iframe>
-                </div>
-                <div class="glass rounded-xl tiktok-card">
-                    <iframe class="tiktok-player-iframe" src="https://www.tiktok.com/player/v1/7437223323332857131?autoplay=0&amp;music_info=0&amp;description=0&amp;rel=0" title="TikTok @nobackboards" allow="fullscreen" loading="lazy"></iframe>
-                </div>
-                <div class="glass rounded-xl tiktok-card">
-                    <iframe class="tiktok-player-iframe" src="https://www.tiktok.com/player/v1/7019908709597973765?autoplay=0&amp;music_info=0&amp;description=0&amp;rel=0" title="TikTok @nobackboards" allow="fullscreen" loading="lazy"></iframe>
-                </div>
-                <div class="glass rounded-xl tiktok-card">
-                    <iframe class="tiktok-player-iframe" src="https://www.tiktok.com/player/v1/7004228721045409029?autoplay=0&amp;music_info=0&amp;description=0&amp;rel=0" title="TikTok @nobackboards" allow="fullscreen" loading="lazy"></iframe>
-                </div>
-                <div class="glass rounded-xl tiktok-card">
-                    <iframe class="tiktok-player-iframe" src="https://www.tiktok.com/player/v1/7199295940115696939?autoplay=0&amp;music_info=0&amp;description=0&amp;rel=0" title="TikTok @nobackboards" allow="fullscreen" loading="lazy"></iframe>
-                </div>
+                <p class="portal-note">Sign in with your email. The Members Portal is in beta, so things may change or not work as expected.</p>
             </div>
 
-            <h3 class="text-3xl mb-8">Instagram Reels</h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="glass rounded-xl p-4 ig-embed-wrap">
-                    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DKb3vlWvZ_z/" data-instgrm-version="14"></blockquote>
+            <h2 class="text-5xl mb-12">Trending on the Court</h2>
+
+            <!-- Latest 5 YouTube Shorts (@nobackboards). The script below refreshes these from /api/youtube-shorts;
+                 the IDs here (as of Nov 21, 2026) are only the fallback. -->
+            <div class="yt-shorts" role="list" aria-label="Latest YouTube Shorts from @nobackboards">
+                <div class="yt-short glass" role="listitem">
+                    <iframe src="https://www.youtube-nocookie.com/embed/2HYJVKB841I?rel=0&amp;playsinline=1" title="Can I Make 10 Shots in a Row? The Challenge Begins" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
-                <div class="glass rounded-xl p-4 ig-embed-wrap">
-                    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DKalAKBtz_D/" data-instgrm-version="14"></blockquote>
+                <div class="yt-short glass" role="listitem">
+                    <iframe src="https://www.youtube-nocookie.com/embed/FpfLbZphUho?rel=0&amp;playsinline=1" title="Can a Different Game Create Better Basketball Players?" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
-                <div class="glass rounded-xl p-4 ig-embed-wrap">
-                    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DKYNI_LvUIc/" data-instgrm-version="14"></blockquote>
+                <div class="yt-short glass" role="listitem">
+                    <iframe src="https://www.youtube-nocookie.com/embed/iPKFjnon0hM?rel=0&amp;playsinline=1" title="Become a Better 3-Point Shooter at Any Level" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="yt-short glass" role="listitem">
+                    <iframe src="https://www.youtube-nocookie.com/embed/KmivAed9jMQ?rel=0&amp;playsinline=1" title="Paul Westhead’s Powerful Basketball Lesson: Find Direction Through Indirection" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="yt-short glass" role="listitem">
+                    <iframe src="https://www.youtube-nocookie.com/embed/Fu84alL4r7E?rel=0&amp;playsinline=1" title="In-Game Adjustments: Make Smarter Decisions on the Court" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
             </div>
+            <script>
+            // Swap in the newest Shorts from /api/youtube-shorts (Worker, cached ~15 min).
+            // The five above are the fallback if the request fails or JS is off.
+            (function () {
+                var grid = document.querySelector('.yt-shorts');
+                if (!grid || !window.fetch) return;
+                fetch('/api/youtube-shorts', { headers: { Accept: 'application/json' } })
+                    .then(function (r) { return r.ok ? r.json() : null; })
+                    .then(function (data) {
+                        var list = data && Array.isArray(data.shorts) ? data.shorts.filter(function (s) {
+                            return s && /^[A-Za-z0-9_-]{11}$/.test(s.id);
+                        }).slice(0, 5) : [];
+                        if (!list.length) return;
+                        var current = Array.prototype.map.call(grid.querySelectorAll('iframe'), function (f) {
+                            return (f.getAttribute('src').match(/embed\/([A-Za-z0-9_-]{11})/) || [])[1];
+                        }).join(',');
+                        if (current === list.map(function (s) { return s.id; }).join(',')) return;
+                        var frag = document.createDocumentFragment();
+                        list.forEach(function (s) {
+                            var card = document.createElement('div');
+                            card.className = 'yt-short glass';
+                            card.setAttribute('role', 'listitem');
+                            var f = document.createElement('iframe');
+                            f.src = 'https://www.youtube-nocookie.com/embed/' + s.id + '?rel=0&playsinline=1';
+                            f.title = s.title || 'YouTube Short from @nobackboards';
+                            f.loading = 'lazy';
+                            f.setAttribute('allow', 'accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen');
+                            f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                            f.setAttribute('allowfullscreen', '');
+                            card.appendChild(f);
+                            frag.appendChild(card);
+                        });
+                        grid.replaceChildren(frag);
+                    })
+                    .catch(function () {});
+            })();
+            </script>
+            <p class="portal-more"><a href="https://members.nobackboard.com/" data-portal-placement="watch_more">Want more? Watch on the Members Portal →</a></p>
         </div>
     </section>
 
@@ -472,7 +708,7 @@
     <section id="stay-in-touch" class="py-20 md:py-24 px-6 max-w-7xl mx-auto scroll-mt-24 border-t border-white/10" aria-labelledby="get-updates-heading">
         <div class="max-w-xl mx-auto">
             <h2 id="get-updates-heading" class="text-5xl md:text-6xl mb-4 text-center">Get NBBL Updates</h2>
-            <p class="text-gray-400 text-center mb-10 leading-relaxed">Join our contact list for NBBL news and updates. Add a message if you’d like—we read every note. Better yet, become a Founding Member of our NBBL platform at <a href="https://nobackboard.com/founding" target="_blank" rel="noopener noreferrer" class="font-bold text-[#E70910] underline underline-offset-2 hover:text-white transition">https://nobackboard.com/founding</a>.</p>
+            <p class="text-gray-400 text-center mb-10 leading-relaxed">Join our contact list for NBBL news and updates. Add a message if you’d like—we read every note. Better yet, become a Founding Member of our NBBL platform at <a href="https://nobackboard.com/founding" target="_blank" rel="noopener noreferrer" class="font-bold text-[#E70910] underline underline-offset-2 hover:text-white transition">https://nobackboard.com/founding</a>. Want to watch now? <a href="https://members.nobackboard.com/" data-portal-placement="stay_in_touch" class="font-bold text-[#E70910] underline underline-offset-2 hover:text-white transition">Create a free fan account</a> on the Members Portal (beta).</p>
             <p id="stay-contact-status" class="stay-contact-status mb-4" role="status" aria-live="polite"></p>
             <form id="stay-contact-form" class="glass rounded-2xl p-6 md:p-8 border border-white/10 space-y-6" action="#" method="post" novalidate>
                 <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
@@ -494,44 +730,76 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-black border-t border-white/10 py-16 px-6">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
-            <div class="col-span-1 md:col-span-2">
-                <a href="#top" class="inline-flex items-center gap-2 md:gap-3 mb-5">
-                    <img src="logo.png" alt="" width="160" height="48" class="site-logo site-logo--footer max-w-[10rem] md:max-w-[11rem]" aria-hidden="true">
-                    <span class="text-2xl md:text-3xl font-bold tracking-tighter">NB<span class="text-[#E70910]">BL</span></span>
-                </a>
-                <p class="text-gray-500 max-w-sm">Changing the culture of basketball by removing the safety net. Join us in the lab and hone your craft.</p>
-            </div>
-            <div>
-                <h4 class="font-bold mb-4 uppercase tracking-widest text-sm">Menu</h4>
-                <ul class="space-y-3 text-sm font-bold uppercase tracking-widest text-gray-500">
-                    <li><a href="#the-game" class="hover:text-[#E70910] transition">The Game</a></li>
-                    <li><a href="#the-ecosystem" class="hover:text-[#E70910] transition">The Ecosystem</a></li>
-                    <li><a href="#the-tech" class="hover:text-[#E70910] transition">The Tech</a></li>
-                    <li><a href="#the-gym" class="hover:text-[#E70910] transition">The Gym</a></li>
-                    <li><a href="#watch" class="hover:text-[#E70910] transition">Watch</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="font-bold mb-4 uppercase tracking-widest text-sm">Join</h4>
-                <div class="mb-8 space-y-4">
-                    <a href="https://nobackboard.com/founding" class="inline-flex items-center justify-center max-w-full bg-[#E70910] px-3 py-2 md:px-4 md:py-2.5 rounded-full font-bold text-[10px] md:text-xs uppercase tracking-wide text-center leading-tight hover:opacity-90 transition" aria-label="Become a Founding Member">Become a Founding Member</a>
-                    <ul class="space-y-3 text-sm font-bold uppercase tracking-widest text-gray-500">
-                        <li><a href="#stay-in-touch" class="hover:text-[#E70910] transition">Get Updates</a></li>
-                    </ul>
-                </div>
-                <h4 class="font-bold mb-4 uppercase tracking-widest text-sm">Connect</h4>
-                <div class="flex space-x-4">
-                    <a href="https://www.instagram.com/nobackboards/" class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-[#E70910] transition" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
-                    <a href="https://www.tiktok.com/@nobackboards" class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-[#E70910] transition" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TK</a>
-                </div>
-            </div>
+    <style>
+.nbbl-foot{border-top:1px solid rgba(255,255,255,.14);padding:4rem 0 3rem;background:#05060a;color:#f4f5f7;font:16px/1.6 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:left}
+.nbbl-foot *{box-sizing:border-box}
+.nbbl-foot .nf-shell{width:min(1240px,calc(100% - 56px));margin:auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem}
+.nbbl-foot .nf-brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:#f4f5f7;font:800 1.55rem/1 'Barlow Condensed','Oswald','Arial Narrow',Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.nbbl-foot .nf-brand img{width:46px;height:46px;object-fit:contain;display:block}
+.nbbl-foot .nf-about{margin:1.5rem 0 0}
+.nbbl-foot .nf-about h4{font:800 1.4rem/.92 'Barlow Condensed','Oswald','Arial Narrow',Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;margin:0 0 .8rem;color:#f4f5f7}
+.nbbl-foot .nf-about p,.nbbl-foot .nf-about li{font-size:.85rem;line-height:1.6;color:#b7bcc6}
+.nbbl-foot .nf-about p{margin:0 0 .75rem}
+.nbbl-foot .nf-about ul{list-style:none;margin:0 0 .75rem;padding:0}
+.nbbl-foot .nf-about li{margin:0 0 .5rem;padding-left:.9rem;position:relative}
+.nbbl-foot .nf-about li::before{content:"";position:absolute;left:0;top:.68em;width:.3rem;height:.3rem;border-radius:50%;background:#E70910}
+.nbbl-foot .nf-about strong{color:#f4f5f7;font-weight:700}
+.nbbl-foot .nf-about em{display:block;font-size:.78rem;margin-top:.2rem}
+.nbbl-foot .nf-about a{color:#b7bcc6;text-decoration:underline;text-underline-offset:2px}
+.nbbl-foot .nf-about a:hover{color:#fff}
+.nbbl-foot .nf-about .nf-about-org{font-size:.8rem;margin:0}
+.nbbl-foot .nf-links{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin-top:1rem}
+.nbbl-foot .nf-links a{font-size:.85rem;color:#b7bcc6;padding:.5rem 0;display:inline-block;text-decoration:underline;text-underline-offset:2px}
+.nbbl-foot .nf-links a:hover{color:#fff}
+.nbbl-foot .nf-disc h4{font:800 1.4rem/.92 'Barlow Condensed','Oswald','Arial Narrow',Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;margin:0 0 .8rem;color:#f4f5f7}
+.nbbl-foot .nf-disc p{font-size:.8rem;line-height:1.6;color:#b7bcc6;margin:0 0 .75rem}
+.nbbl-foot a:focus-visible{outline:3px solid #f6ee16;outline-offset:3px}
+@media (max-width:860px){.nbbl-foot .nf-shell{grid-template-columns:1fr;gap:2rem;width:calc(100% - 32px)}}
+/* All sizes: full-width rows - logo + About NBBL, then IMPORTANT INFORMATION, then links at the bottom. */
+.nbbl-foot .nf-shell{grid-template-columns:1fr;gap:0}
+.nbbl-foot .nf-main{display:contents}
+.nbbl-foot .nf-brand{justify-self:start}
+.nbbl-foot .nf-disc{order:2;margin-top:2.25rem;padding-top:2.25rem;border-top:1px solid rgba(255,255,255,.14)}
+.nbbl-foot .nf-links{order:3;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.14)}
+</style>
+    <footer class="nbbl-foot">
+      <div class="nf-shell">
+        <div class="nf-main">
+          <a class="nf-brand" href="https://nobackboard.com"><img src="logo.png" alt="" width="46" height="46">NBBL</a>
+          <section class="nf-about" aria-labelledby="nf-about-h">
+            <h4 id="nf-about-h">About NBBL</h4>
+            <p>No Backboard Basketball League (NBBL) is a phygital sports and media company that turns its training gym into a content hub and uses AI to power the data infrastructure that brings a new sport from the court to screens everywhere. Founded by <a href="https://www.linkedin.com/in/mark-tee-armstrong-7a55b039/" target="_blank" rel="noopener">Mark Tee Armstrong</a>, NBBL trains players and films sessions at the Gilbert Showcase Gym in Gilbert, Arizona, and is now on the Road to the World's First NBBL Dunk Contest.</p>
+            <ul>
+              <li><strong>Watch and follow free:</strong> join as a fan at <a href="https://members.nobackboard.com/" data-portal-placement="footer_about">members.nobackboard.com</a>.</li>
+              <li><strong>Become a Founding Member:</strong> $20 one time, no auto-renewal. <em>Presale of future platform access. The member platform is in beta testing; target launch February 1, 2027, not guaranteed. Term November 1, 2026 – December 31, 2027. Not an investment. Full refund within 14 days.</em></li>
+              <li><strong>Train with NBBL:</strong> Four Session Development Evaluation for teams and schools, $1,700, at the Gilbert Showcase Gym, 1383 E Baseline Rd, Gilbert, AZ 85233. <a href="https://nobackboardbasketballgym.com/?package=school-eval#book">Book an evaluation</a></li>
+              <li><strong>Follow:</strong> <a href="https://www.instagram.com/nobackboards/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@nobackboards" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.youtube.com/@nobackboards" target="_blank" rel="noopener">YouTube</a> · <a href="https://x.com/nobackboards" target="_blank" rel="noopener">X</a> · <a href="https://www.facebook.com/nobackboards" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/company/no-backboard-basketball-league" target="_blank" rel="noopener">LinkedIn</a> (@nobackboards)</li>
+              <li><strong>Contact and press:</strong> <a href="https://www.linkedin.com/in/mark-tee-armstrong-7a55b039/" target="_blank" rel="noopener">Mark Tee Armstrong</a>, <a href="mailto:mark@nobackboard.com">mark@nobackboard.com</a></li>
+            </ul>
+            <p class="nf-about-org">No Backboard Basketball League LLC · Phoenix, Arizona</p>
+          </section>
+          <div class="nf-links">
+            <a href="https://nobackboard.com" rel="noopener noreferrer">NoBackboard.com</a>
+            <a href="https://members.nobackboard.com/" data-portal-placement="footer">Members Portal</a>
+            <a href="https://nobackboard.com/founding/terms" rel="noopener noreferrer">Membership Terms</a>
+            <a href="https://nobackboard.com/founding/lifetime-terms" rel="noopener noreferrer">Lifetime Terms</a>
+            <a href="https://nobackboard.com/founding/refund-policy" rel="noopener noreferrer">Refund Policy</a>
+            <a href="https://nobackboard.com/founding/privacy" rel="noopener noreferrer">Privacy Notice</a>
+            <a href="https://nobackboardbasketballgym.com/assets/NBBL%20Privacy%20Policy.pdf" rel="noopener noreferrer">General gym Privacy Policy</a>
+            <a href="https://nobackboard.com/founding/referral-credit-terms" rel="noopener noreferrer">Referral Credit Terms</a>
+            <a href="mailto:members@nobackboard.com">Contact</a>
+          </div>
         </div>
-        <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-white/5 text-xs text-gray-600 flex flex-col sm:flex-row sm:justify-between gap-2">
-            <p>© 2026 NO BACKBOARD BASKETBALL LEAGUE. ALL RIGHTS RESERVED.</p>
-            <p>DESIGNED FOR THE 1%</p>
+        <div class="nf-disc">
+          <h4>Important information</h4>
+          <p>Not an investment. A Founding Membership is a one-time purchase of a fan membership for the stated term. It is not a security, investment, loan or ownership interest in No Backboard Basketball League LLC, Peach Basket Development Enterprise Inc. or any affiliate, and it carries no right to profits, revenue or voting.</p>
+          <p>Presale. This presale is for future platform access. Benefits labeled "coming at launch" or "planned" are not yet available and may change. Target platform launch: February 1, 2027. This date is not guaranteed and may change. Term: November 1, 2026 – December 31, 2027.</p>
+          <p>Refunds. A full refund within 14 days of purchase, then no refunds except where required by law.</p>
+          <p>Nontransferable, except a one-time transfer to the account's registered authorized user at 18 and, for Lifetime, by will or trust.</p>
+          <p>Not NBA-affiliated. NBBL is an independent league and is not affiliated with, sponsored or endorsed by the National Basketball Association. References to NBA All-Star Weekend describe timing only.</p>
+          <p>Prices exclude applicable sales tax. Not a charitable donation.</p>
         </div>
+      </div>
     </footer>
 
     <script>
@@ -686,7 +954,6 @@
         initCarousel('gym-carousel', 'gym-carousel-track', 'gym-carousel-prev', 'gym-carousel-next', 'gym-carousel-dots');
     })();
     </script>
-    <script async src="https://www.instagram.com/embed.js"></script>
     <script>
     (function () {
         var form = document.getElementById('stay-contact-form');
@@ -723,11 +990,7 @@
                     });
                 })
                 .then(function (data) {
-                    var msg = 'Thanks — we received your message.';
-                    if (data && data.ccSync === 'failed') {
-                        msg += ' If you expected to join our email list, try again later or email us from the address you used.';
-                    }
-                    statusEl.textContent = msg;
+                    statusEl.textContent = 'Thanks — we received your message.';
                     statusEl.classList.add('is-ok');
                     if (typeof window.trackEvent === 'function') {
                         window.trackEvent('waitlist_submit', { form: 'join_the_movement' });

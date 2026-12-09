@@ -6,7 +6,7 @@ Static marketing site for **No Backboard Basketball League** (NBBL): hero, game 
 
 - Single-page **`index.html`** with [Tailwind CSS](https://tailwindcss.com/) **built for production** (see [Styling](#styling))
 - Deployed on [Vercel](https://vercel.com/)
-- **`api/contact.js`** — serverless handler: [Resend](https://resend.com/) for email notifications, optional [Constant Contact](https://www.constantcontact.com/) V3 API for CRM list signup
+- **`src/worker.js`** (Cloudflare Worker; `api/contact.js` is the older Vercel version) — `/api/contact`: [Resend](https://resend.com/) email notification to members@nobackboard.com, then HubSpot
 
 ## Styling
 
@@ -31,18 +31,8 @@ Vercel runs **`npm run build`** on deploy, which runs `build:css`, so `tw.css` s
 
 The form in **`#stay-in-touch`** posts JSON to **`/api/contact`** (`name`, `email`, optional `message`). Flow:
 
-1. **Resend** — Sends a plaintext email to your team (`CONTACT_TO_EMAIL` or built-in defaults), with visitor email as `replyTo`.
-2. **Constant Contact** (optional) — If all CC env vars below are set, the handler calls **`POST /v3/contacts/sign_up_form`** so the address is created or updated and added to your list(s). The JSON response includes **`ccSync`**: `"ok"` (added/updated), `"failed"` (CRM error — check **Vercel → deployment → Functions → Logs** for `[contact] Constant Contact`), or `"off"` (CRM not configured on that deployment). Resend can succeed while `ccSync` is `"failed"` if the token or list ID is wrong.
-
-   **Production checklist:** add every `CONSTANT_CONTACT_*` variable in the **Vercel** project (not only in `.env.local`). A partial set logs a warning and skips CRM.
-
-   **Constant Contact account settings:** if **Confirmed Opt-In** is on, new addresses may show as **pending** until they confirm; they can still be on the list with restricted mailing status.
-
-OAuth setup (one-time): [Constant Contact Authorization Code Flow](https://v3.developer.constantcontact.com/api_guide/server_flow.html). Use scopes including **`contact_data`** and **`offline_access`**, then store the **refresh token** in `CONSTANT_CONTACT_REFRESH_TOKEN`.
-
-If Vercel logs show **`invalid_grant`** / “refresh token is invalid or expired,” the value in **Vercel** is wrong, revoked, or rotated—run the authorize URL again, exchange the new **`code`** for tokens, and **replace** `CONSTANT_CONTACT_REFRESH_TOKEN` (and redeploy). The app no longer sends a second token request when `invalid_grant` occurs, so you avoid extra **429** rate limits from Constant Contact.
-
-List IDs are UUIDs from **`GET https://api.cc.email/v3/contact_lists`** (`list_id` on each list).
+1. **Resend** — Emails every submission (name, email, message) to **members@nobackboard.com**, with the visitor's email as `replyTo`.
+2. **HubSpot** — Submits the contact to HubSpot's collected form and, with `HUBSPOT_PRIVATE_APP_TOKEN`, saves the message on the contact as a Note.
 
 ## Environment variables
 
@@ -52,12 +42,6 @@ Copy `.env.example` to **`.env.local`** for `vercel dev`. Set the same keys in *
 |----------|---------|
 | `RESEND_API_KEY` | Resend API key |
 | `RESEND_FROM_EMAIL` | Verified sender (`Name <email@domain>`) |
-| `CONTACT_TO_EMAIL` | Optional comma-separated internal recipients |
-| `CONSTANT_CONTACT_CLIENT_ID` | OAuth client ID (API key) |
-| `CONSTANT_CONTACT_CLIENT_SECRET` | OAuth client secret |
-| `CONSTANT_CONTACT_REFRESH_TOKEN` | OAuth refresh token (`contact_data` + `offline_access`) |
-| `CONSTANT_CONTACT_LIST_ID` | Single list UUID |
-| `CONSTANT_CONTACT_LIST_IDS` | Optional comma-separated list UUIDs (overrides single ID if you prefer many) |
 
 Never commit real secrets. **`.env.local`** is gitignored.
 
@@ -106,13 +90,12 @@ This repo keeps **`index.html`** and static assets at the **project root** (not 
 
 ## Recent changes
 
-- **Homepage CTAs:** From 1280px up, desktop nav order is The Game → Ecosystem → Tech → Gym → Watch → Get Updates (`#stay-in-touch`), then outlined **Explore the Gilbert Gym** ([nobackboardbasketballgym.com](https://nobackboardbasketballgym.com/)) and filled red **Become a Founding Member** (`/founding`). Below 1280px the header keeps the hamburger; gym CTA shows from 1024px (also in the panel).
-- **Get NBBL Updates:** Contact block remains **`#stay-in-touch`** (heading id **`get-updates-heading`**); form still posts to **`/api/contact`**.
-- **Showcase Gym announcement graphics:** Hero / Gym section / closing card use the Updated PNGs; all three open the gym site in a new tab. Meta and alt copy say the Gilbert gym is **now open**.
-- **Gilbert gym site CTAs:** Showcase Gym announcement graphics (`Gym Annoucement Updated.png`, `Gym Annoucement 2 Updated.png`, `Gym Annoucement 3 Updated.png`) open [https://nobackboardbasketballgym.com/](https://nobackboardbasketballgym.com/) in a new tab. The Gym nav/footer menu items still scroll to `#the-gym`.
-- **Showcase Gym announcement graphics (layout):** Hero uses **`Gym Annoucement Updated.png`**. The Gym copy uses **`Gym Annoucement 2 Updated.png`**. The Get Ready for Gilbert card uses **`Gym Annoucement 3 Updated.png`**.
-- **Gilbert gym copy and SEO:** Title, description, and Open Graph/Twitter tags lead with the NBBL Showcase Gym in Gilbert, Arizona (now open). The Gym section copy frames Gilbert as the first physical operating node.
-- **Constant Contact:** Optional sync of signups to a contact list via V3 `sign_up_form` after Resend succeeds.
+- **Contact form:** Every submission is emailed to members@nobackboard.com (no longer to personal Gmail addresses or `CONTACT_TO_EMAIL`). Constant Contact leftovers removed.
+- **AZ Magic family survey (`/azmagic`):** `azmagic.html` is a page for AZ Magic families (experience survey with a per-athlete price question for one extra 90-minute session, plus a Founding Member invite). The Worker serves it at `/azmagic` and handles `POST /api/azmagic-survey`: it saves the response in the back office database (`nobackboard/nbbl-backoffice`, Surveys page) over the `BACKOFFICE` service binding with the secret `BACKOFFICE_SURVEY_TOKEN` (same value as `SURVEY_INTAKE_TOKEN` there), emails the answers via Resend to `SURVEY_TO_EMAIL` (default members@nobackboard.com), adds the family to HubSpot through the public form, and attaches the answers as a HubSpot Note when `HUBSPOT_PRIVATE_APP_TOKEN` is set. If the survey is closed in the back office, families are told so.
+- **Gilbert gym site CTAs:** The yellow **Gilbert Gym Opening 9/1/26** nav button and all three Showcase Gym announcement graphics (`Gym Annoucement.png`, `Gym Annoucement 2.png`, `Gym Annoucement 3.png`) open [https://nobackboardbasketballgym.com/](https://nobackboardbasketballgym.com/) in a new tab. **Join the Movement** still goes to `#stay-in-touch`. The Gym nav/footer menu items still scroll to `#the-gym`.
+- **Showcase Gym announcement graphics:** Text banners replaced with three graphics. Hero uses **`Gym Annoucement.png`**. The Gym copy uses **`Gym Annoucement 2.png`**. The Get Ready for Gilbert card uses **`Gym Annoucement 3.png`**.
+- **Gilbert gym copy and SEO:** Title, description, and Open Graph/Twitter tags now lead with the NBBL Showcase Gym in Gilbert, Arizona (operations begin September 1, 2026). The Gym section copy frames Gilbert as the first physical operating node.
+- **Nav and footer CTAs:** Yellow nav button is **Gilbert Gym Opening 9/1/26** (gym site). **Support Showcase Gym** GoFundMe lives in the footer Join column.
 - **Tailwind production build:** Replaced Play CDN with CLI-built **`tw.css`** and `npm run build` / `build:css` for Vercel.
 - **Brand accent (site-wide):** Primary accent **`#E70910`** (logo red); yellow CTAs **`#FFE500`** with black text.
 - **PlayCenter campaign (The Tech):** CTA card with `id="playcenter-demo"` linking to the Indiegogo campaign (`https://www.indiegogo.com/en/projects/nobackboards/playcenter-by-nbbl`) and CTAs updated to **Back PlayCenter on Indiegogo** (links open in a new tab).

@@ -8,15 +8,8 @@ const HUBSPOT_SUBMIT_URL = HUBSPOT_PRIVATE_APP_TOKEN
   ? `https://api.hsforms.com/submissions/v3/integration/secure/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_GUID}`
   : `https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_GUID}`;
 
-const DEFAULT_TO = [
-  'helpkeepmymoney@gmail.com',
-  'marknobackboard@gmail.com',
-];
 
-const parsedTo = process.env.CONTACT_TO_EMAIL
-  ? process.env.CONTACT_TO_EMAIL.split(',').map((s) => s.trim()).filter(Boolean)
-  : [];
-const TO_EMAILS = parsedTo.length > 0 ? parsedTo : DEFAULT_TO;
+const TO_EMAILS = ['members@nobackboard.com'];
 
 const FROM_EMAIL =
   process.env.RESEND_FROM_EMAIL || 'NBBL Website <contact@thecpi.network>';

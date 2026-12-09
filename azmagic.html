@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>AZ Magic Families | NBBL Gilbert Showcase Gym</title>
+    <meta name="description" content="A family experience survey for AZ Magic at the NBBL Showcase Gym in Gilbert, Arizona, and an invitation to become an NBBL Founding Member.">
+    <meta name="robots" content="noindex">
+    <meta property="og:title" content="AZ Magic Families | NBBL Gilbert Showcase Gym">
+    <meta property="og:description" content="Tell us how practice is going at the NBBL gym, and join the founding community.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nobackboard.com/azmagic">
+    <meta property="og:image" content="https://nobackboard.com/members-hero.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg:#050505; --panel:#0d0d0f; --ink:#ffffff; --mute:#b7bcc6; --line:rgba(255,255,255,.14); --red:#E70910; --yellow:#FFE500; }
+        * { box-sizing:border-box; min-width:0; }
+        html { scroll-behavior:smooth; overflow-x:clip; scroll-padding-top:84px; }
+        body { margin:0; font:16px/1.6 'Inter',system-ui,sans-serif; background:var(--bg); color:var(--ink); overflow-x:clip; }
+        h1, h2, h3 { font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:-.02em; line-height:1.02; margin:0; text-wrap:balance; }
+        a { color:inherit; }
+        .shell { width:min(1240px, calc(100% - 40px)); margin:0 auto; }
+
+        /* nav — matches nobackboard.com */
+        .nav { position:fixed; inset:0 0 auto; z-index:50; background:rgba(5,5,5,.72); backdrop-filter:blur(10px); border-bottom:1px solid rgba(255,255,255,.1); }
+        .nav .shell { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; }
+        .brand { display:flex; align-items:center; gap:10px; text-decoration:none; font:700 1.5rem/1 'Inter',sans-serif; letter-spacing:-.05em; }
+        .brand img { height:40px; width:auto; }
+        .brand b { color:var(--red); }
+        .nav-links { display:flex; align-items:center; gap:18px; font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; }
+        .nav-links a { text-decoration:none; }
+        .nav-links a:hover { color:var(--red); }
+        .pill { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 20px; border-radius:999px; font:700 .85rem/1.1 'Inter',sans-serif; text-transform:uppercase; letter-spacing:.04em; text-decoration:none; border:2px solid transparent; cursor:pointer; transition:opacity .2s, transform .2s, background .2s; text-align:center; }
+        .pill:hover { opacity:.92; transform:translateY(-1px); }
+        .pill.red { background:var(--red); color:#fff; }
+        .pill.yellow { background:var(--yellow); color:#000; }
+        .pill.ghost { border-color:var(--yellow); color:var(--yellow); background:transparent; }
+        .pill:focus-visible, input:focus-visible, textarea:focus-visible, .opt input:focus-visible + span { outline:2px solid var(--yellow); outline-offset:3px; }
+        @media (max-width:760px) { .nav-links .hide-sm { display:none; } .nav-links { gap:10px; } .nav .pill { min-height:40px; padding:0 14px; font-size:.72rem; } .brand img { height:32px; } }
+
+        /* hero */
+        .hero { position:relative; min-height:min(88vh, 720px); display:flex; align-items:flex-end; padding:120px 0 56px; overflow:hidden; }
+        .hero picture, .hero picture img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 12%; }
+        .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg, #050505 4%, rgba(5,5,5,.55) 45%, rgba(5,5,5,.75) 100%), linear-gradient(90deg, rgba(5,5,5,.85), rgba(5,5,5,0) 70%); }
+        .hero .shell { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:32px; align-items:end; }
+        .uhoop { width:100%; max-width:460px; justify-self:end; filter:drop-shadow(0 10px 30px rgba(0,0,0,.6)); }
+        .uhoop .ball { animation:swish 3s cubic-bezier(.45,0,.55,1) infinite; }
+        @keyframes swish { 0% { transform:translate(-120px,-70px); opacity:1 } 45% { transform:translate(0,0) } 72% { transform:translate(0,92px); opacity:1 } 82%,100% { transform:translate(0,92px); opacity:0 } }
+        @media (prefers-reduced-motion:reduce) { .uhoop .ball { animation:none; transform:translate(0,-6px); } }
+        @media (max-width:860px) { .hero .shell { grid-template-columns:minmax(0,1fr); } .uhoop { justify-self:start; max-width:340px; order:-1; } }
+        .eyebrow { display:inline-block; color:var(--yellow); font-weight:700; text-transform:uppercase; letter-spacing:.14em; font-size:.8rem; margin-bottom:14px; }
+        .hero h1 { font-size:clamp(2.4rem, 7vw, 5rem); max-width:12em; }
+        .hero h1 span { color:var(--red); }
+        .hero p { font-size:1.1rem; color:#e5e7eb; max-width:36em; margin:18px 0 0; text-shadow:0 1px 16px rgba(0,0,0,.8); }
+        .ctas { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+
+        /* survey */
+        .survey { padding:72px 0; border-top:1px solid var(--line); }
+        .survey .shell { width:min(780px, calc(100% - 40px)); }
+        .sec-head { border-left:4px solid var(--red); padding-left:16px; margin-bottom:32px; }
+        .sec-head h2 { font-size:clamp(2rem, 4.4vw, 3rem); }
+        .sec-head p { color:var(--mute); margin:10px 0 0; }
+        .req { color:var(--red); }
+        .card { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:clamp(18px, 3vw, 30px); margin-bottom:20px; }
+        .card h3 { font-size:1.5rem; margin-bottom:18px; }
+        .q { margin-bottom:22px; }
+        .q:last-child { margin-bottom:0; }
+        .lbl, .q > label { display:block; font-weight:700; margin-bottom:10px; }
+        .hint { display:block; font-weight:400; color:var(--mute); font-size:.88rem; }
+        .two { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; }
+        .field { width:100%; font:16px 'Inter',sans-serif; color:#fff; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:10px; padding:12px 14px; min-height:48px; }
+        .field:focus { border-color:var(--red); box-shadow:0 0 0 2px rgba(231,9,16,.25); outline:none; }
+        textarea.field { min-height:100px; resize:vertical; }
+        .opts { display:flex; flex-wrap:wrap; gap:8px; }
+        .opts.col { flex-direction:column; }
+        .opt { position:relative; }
+        .opt input { position:absolute; inset:0; opacity:0; margin:0; cursor:pointer; }
+        .opt span { display:flex; align-items:center; min-height:44px; padding:8px 16px; border-radius:10px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.04); cursor:pointer; transition:background .15s, border-color .15s; }
+        .opts:not(.col) .opt span { white-space:nowrap; }
+        .opt:hover span { border-color:rgba(255,255,255,.4); }
+        .opt input:checked + span { background:var(--red); border-color:var(--red); color:#fff; font-weight:700; }
+        .scale { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:6px; }
+        .scale.nps { grid-template-columns:repeat(11, minmax(0,1fr)); }
+        .scale .opt span { justify-content:center; padding:0; }
+        .ends { display:flex; justify-content:space-between; gap:12px; font-size:.82rem; color:var(--mute); margin-top:6px; }
+        .rate { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,270px); gap:8px 16px; align-items:center; padding:10px 0; border-top:1px solid rgba(255,255,255,.08); }
+        .err { display:none; color:#fca5a5; font-size:.88rem; margin-top:6px; }
+        .q.bad .err { display:block; }
+        .q.bad .field, .q.bad .opt span { border-color:#fca5a5; }
+        .send { display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-top:8px; }
+        .send .pill { min-height:52px; padding:0 34px; font-size:.95rem; }
+        .send .pill[disabled] { opacity:.5; cursor:not-allowed; transform:none; }
+        .status { color:var(--mute); font-size:.9rem; }
+        .status.is-err { color:#fca5a5; }
+        .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+        .done { display:none; text-align:left; }
+        .done.show { display:block; }
+        .done h3 { font-size:2rem; margin-bottom:8px; color:var(--yellow); }
+        .done p { color:#e5e7eb; margin:0 0 18px; }
+
+        /* founding */
+        .found { padding:80px 0; background:radial-gradient(ellipse at 85% 0%, rgba(231,9,16,.28), transparent 55%), #0A0A0A; border-top:1px solid var(--line); }
+        .found .shell { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:44px; align-items:start; }
+        .found h2 { font-size:clamp(2.2rem, 5vw, 3.6rem); }
+        .found h2 span { color:var(--yellow); }
+        .found p { color:#e5e7eb; font-size:1.05rem; margin:18px 0 0; max-width:34em; }
+        .price { display:flex; align-items:baseline; gap:12px; margin-top:26px; }
+        .price b { font:700 3.4rem/1 'Oswald',sans-serif; color:var(--yellow); }
+        .price span { color:var(--mute); }
+        .perks { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+        .perks li { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-left:4px solid var(--red); border-radius:12px; padding:16px 18px; color:var(--mute); }
+        .perks b { display:block; color:#fff; font:700 1.15rem/1.2 'Oswald',sans-serif; text-transform:uppercase; margin-bottom:4px; }
+        .found .good { margin:10px 0 0; color:#fff; font-weight:600; }
+        .found .good strong { color:var(--yellow); }
+        .found .fine { font-size:.8rem; color:var(--mute); margin-top:16px; }
+        @media (max-width:860px) { .found .shell { grid-template-columns:minmax(0,1fr); } }
+        @media (max-width:640px) { .two { grid-template-columns:minmax(0,1fr); } .rate { grid-template-columns:minmax(0,1fr); } .scale.nps { grid-template-columns:repeat(6, minmax(0,1fr)); } }
+    </style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+    <div class="shell">
+        <a href="https://nobackboard.com" class="brand"><img src="logo.png" alt="" width="160" height="48" aria-hidden="true"><span>NB<b>BL</b></span></a>
+        <div class="nav-links">
+            <a href="#survey" class="hide-sm">Survey</a>
+            <a href="#founding" class="hide-sm">Founding</a>
+            <a href="https://nobackboard.com" class="hide-sm">NoBackboard.com</a>
+            <a href="https://nobackboard.com/founding" class="pill red">Become a Founding Member</a>
+        </div>
+    </div>
+</nav>
+
+<header class="hero" id="top">
+    <picture>
+        <source media="(max-width: 767px)" srcset="members-hero-sm.webp">
+        <img src="members-hero.webp" alt="A player dunks on the NBBL no-backboard rim at the Gilbert Showcase Gym" fetchpriority="high">
+    </picture>
+    <div class="shell">
+        <div>
+        <span class="eyebrow">For AZ Magic families</span>
+        <h1>How's practice at the <span>NBBL gym</span>?</h1>
+        <p>Thank you to the AZ Magic families who have participated in training sessions at the No Backboard Basketball Gym. We consider your families our most valuable focus group. Your feedback will help us refine our training format and establish appropriate pricing as we introduce our programs to the broader Gilbert and East Valley communities.</p>
+        <div class="ctas">
+            <a href="#survey" class="pill yellow">Take the 3-minute survey</a>
+            <a href="#founding" class="pill ghost">Founding Membership</a>
+        </div>
+        </div>
+        <svg class="uhoop" viewBox="0 0 380 300" role="img" aria-label="The UHoop: a 16-inch rim on a padded yellow arm, with no backboard">
+            <text x="10" y="26" font-family="Oswald,sans-serif" font-weight="700" font-size="20" fill="#FFE500" letter-spacing=".5">THE UHOOP · 16-INCH RIM</text>
+            <rect x="22" y="70" width="18" height="230" fill="#2a2a2e"/>
+            <rect x="22" y="70" width="5" height="230" fill="#4a4a50"/>
+            <rect x="14" y="62" width="34" height="18" rx="3" fill="#2a2a2e"/>
+            <rect x="34" y="96" width="196" height="30" rx="15" fill="#E0B800"/>
+            <rect x="34" y="94" width="196" height="24" rx="12" fill="#FFD60A"/>
+            <rect x="46" y="98" width="170" height="6" rx="3" fill="#fff6a8" opacity=".75"/>
+            <path d="M226 90 L254 96 L254 124 L226 130 Z" fill="#FF5A14"/>
+            <path d="M226 90 L254 96 L254 102 L226 98 Z" fill="#ff8a4d"/>
+            <g stroke="#ffffff" stroke-width="2.2" fill="none" opacity=".92">
+                <path d="M258 114 L272 176 M276 118 L284 180 M298 119 L300 182 M320 118 L316 180 M338 114 L328 176"/>
+                <path d="M260 132 Q300 142 336 132 M266 152 Q300 160 332 152 M272 172 Q300 180 328 172"/>
+            </g>
+            <ellipse cx="298" cy="112" rx="42" ry="9" fill="none" stroke="#FF5A14" stroke-width="6"/>
+            <ellipse cx="298" cy="110" rx="42" ry="9" fill="none" stroke="#ffb08a" stroke-width="1.2" opacity=".6"/>
+            <g class="ball">
+                <circle cx="298" cy="74" r="25" fill="#1a0d05"/>
+                <circle cx="298" cy="74" r="22.5" fill="#E8742A"/>
+                <path d="M275.5 74 H320.5 M298 51.5 V96.5 M281 58 Q297 74 281 90 M315 58 Q299 74 315 90" stroke="#1a0d05" stroke-width="2" fill="none"/>
+                <circle cx="290" cy="65" r="6" fill="#fff" opacity=".3"/>
+            </g>
+            <ellipse cx="31" cy="296" rx="44" ry="5" fill="#000" opacity=".5"/>
+        </svg>
+    </div>
+</header>
+
+<main>
+<section class="survey" id="survey" aria-labelledby="survey-h">
+    <div class="shell">
+        <div class="sec-head">
+            <h2 id="survey-h">Family experience survey</h2>
+            <p>One response per family is perfect. Questions marked <span class="req">*</span> are required.</p>
+        </div>
+
+        <form id="survey-form" novalidate>
+            <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
+            <div class="card">
+                <h3>About your family</h3>
+                <div class="two">
+                    <div class="q" data-req><label for="pname">Parent or guardian name <span class="req">*</span></label><input class="field" id="pname" name="parent_name" type="text" autocomplete="name"><div class="err">Please add your name.</div></div>
+                    <div class="q" data-req><label for="email">Email <span class="req">*</span></label><input class="field" id="email" name="email" type="email" autocomplete="email"><div class="err">Please add a valid email.</div></div>
+                    <div class="q"><label for="phone">Mobile phone</label><input class="field" id="phone" name="phone" type="tel" autocomplete="tel"></div>
+                    <div class="q"><label for="athlete">Athlete first name(s)</label><input class="field" id="athlete" name="athlete_names" type="text"></div>
+                </div>
+                <div class="q"><span class="lbl">Athlete age group</span><div class="opts" data-name="age_group"></div></div>
+                <div class="q"><span class="lbl">How long has your athlete practiced at the NBBL gym?</span><div class="opts" data-name="tenure"></div></div>
+            </div>
+
+            <div class="card">
+                <h3>Your experience</h3>
+                <div class="q" data-req><span class="lbl">Overall, how would you rate practices at the NBBL gym? <span class="req">*</span></span>
+                    <div class="scale" data-name="overall" data-n="5"></div>
+                    <div class="ends"><span>1 · Poor</span><span>5 · Excellent</span></div>
+                    <div class="err">Please pick a rating.</div></div>
+                <div class="q"><span class="lbl">Rate each part of the experience <span class="hint">1 = poor, 5 = excellent</span></span><div id="rates"></div></div>
+                <div class="q"><span class="lbl">How has training on a rim with no backboard affected your athlete's game?</span><div class="opts col" data-name="no_backboard_effect"></div></div>
+                <div class="q"><label for="like">What do you like most about practicing here?</label><textarea class="field" id="like" name="like_most"></textarea></div>
+                <div class="q"><label for="improve">What could we do better?</label><textarea class="field" id="improve" name="improve"></textarea></div>
+            </div>
+
+            <div class="card">
+                <h3>Extra sessions and pricing</h3>
+                <div class="q"><span class="lbl">Which extra sessions would interest you? <span class="hint">Choose any</span></span><div class="opts" data-name="interests" data-multi></div></div>
+                <div class="q" data-req><span class="lbl">What would you pay per athlete for one extra 90-minute session? <span class="req">*</span></span>
+                    <div class="opts col" data-name="price_per_session"></div>
+                    <div class="err">Please choose a price range.</div></div>
+                <div class="q"><span class="lbl">How many extra sessions a week would your athlete likely attend?</span><div class="opts" data-name="sessions_per_week"></div></div>
+                <div class="q"><span class="lbl">Which payment option would you prefer?</span><div class="opts col" data-name="payment_pref"></div></div>
+            </div>
+
+            <div class="card">
+                <h3>Looking ahead</h3>
+                <div class="q"><span class="lbl">How likely are you to recommend the NBBL gym to another family?</span>
+                    <div class="scale nps" data-name="recommend" data-n="11" data-start="0"></div>
+                    <div class="ends"><span>0 · Not likely</span><span>10 · Very likely</span></div></div>
+                <div class="q"><label for="comments">Anything else you'd like us to know?</label><textarea class="field" id="comments" name="comments"></textarea></div>
+            </div>
+
+            <div class="send">
+                <button class="pill red" type="submit" id="survey-submit">Send my answers</button>
+                <span class="status" id="survey-status" role="status">We only use your answers to plan sessions and pricing.</span>
+            </div>
+        </form>
+
+        <div class="done card" id="survey-done" tabindex="-1">
+            <h3>Thank you!</h3>
+            <p>Your answers help us shape sessions and pricing for AZ Magic. While you're here, take a look at Founding Membership below.</p>
+            <a href="#founding" class="pill yellow">See Founding Membership</a>
+        </div>
+    </div>
+</section>
+
+<section class="found" id="founding" aria-labelledby="found-h">
+    <div class="shell">
+        <div>
+            <span class="eyebrow">Swish. Speed. Skill.</span>
+            <h2 id="found-h">Be one of the first. Become a <span>Founding Member</span>.</h2>
+            <p>No Backboard Basketball is a new kind of game: real basketball on a rim with no glass, filmed and streamed from the Gilbert Showcase Gym. AZ Magic families already know the court. We'd love to have you in the founding community.</p>
+            <div class="price"><b>$20</b><span>one time · no auto-renewal</span></div>
+            <p class="good">Memberships are good through <strong>December 31, 2027</strong>.</p>
+            <div class="ctas">
+                <a href="https://nobackboard.com/founding" class="pill yellow">Become a Founding Member</a>
+                <a href="https://members.nobackboard.com/" class="pill ghost">Watch free as a fan</a>
+            </div>
+            <p class="fine">Presale of future platform access. Target launch February 1, 2027, not guaranteed. Term November 1, 2026 – December 31, 2027. Not an investment. Full refund within 14 days. See <a href="https://nobackboard.com/founding/terms">Membership Terms</a>.</p>
+        </div>
+        <ul class="perks">
+            <li><b>Founder recognition</b>Your family named in the founding community as one of the league's first members.</li>
+            <li><b>Full games and highlights</b>Founding Members get full games and every highlight from the Gilbert Showcase Gym as soon as they drop.</li>
+            <li><b>Founders' Journey</b>Behind-the-scenes updates and the roadmap as the league and platform launch.</li>
+            <li><b>Member benefits and events</b>Member perks and invitations to member events as they're announced.</li>
+        </ul>
+    </div>
+</section>
+</main>
+
+    <!-- Footer -->
+    <style>
+.nbbl-foot{border-top:1px solid rgba(255,255,255,.14);padding:4rem 0 3rem;background:#05060a;color:#f4f5f7;font:16px/1.6 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:left}
+.nbbl-foot *{box-sizing:border-box}
+.nbbl-foot .nf-shell{width:min(1240px,calc(100% - 56px));margin:auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem}
+.nbbl-foot .nf-brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:#f4f5f7;font:800 1.55rem/1 'Barlow Condensed','Oswald','Arial Narrow',Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.nbbl-foot .nf-brand img{width:46px;height:46px;object-fit:contain;display:block}
+.nbbl-foot .nf-about{margin:1.5rem 0 0}
+.nbbl-foot .nf-about h4{font:800 1.4rem/.92 'Barlow Condensed','Oswald','Arial Narrow',Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;margin:0 0 .8rem;color:#f4f5f7}
+.nbbl-foot .nf-about p,.nbbl-foot .nf-about li{font-size:.85rem;line-height:1.6;color:#b7bcc6}
+.nbbl-foot .nf-about p{margin:0 0 .75rem}
+.nbbl-foot .nf-about ul{list-style:none;margin:0 0 .75rem;padding:0}
+.nbbl-foot .nf-about li{margin:0 0 .5rem;padding-left:.9rem;position:relative}
+.nbbl-foot .nf-about li::before{content:"";position:absolute;left:0;top:.68em;width:.3rem;height:.3rem;border-radius:50%;background:#E70910}
+.nbbl-foot .nf-about strong{color:#f4f5f7;font-weight:700}
+.nbbl-foot .nf-about em{display:block;font-size:.78rem;margin-top:.2rem}
+.nbbl-foot .nf-about a{color:#b7bcc6;text-decoration:underline;text-underline-offset:2px}
+.nbbl-foot .nf-about a:hover{color:#fff}
+.nbbl-foot .nf-about .nf-about-org{font-size:.8rem;margin:0}
+.nbbl-foot .nf-links{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin-top:1rem}
+.nbbl-foot .nf-links a{font-size:.85rem;color:#b7bcc6;padding:.5rem 0;display:inline-block;text-decoration:underline;text-underline-offset:2px}
+.nbbl-foot .nf-links a:hover{color:#fff}
+.nbbl-foot .nf-disc h4{font:800 1.4rem/.92 'Barlow Condensed','Oswald','Arial Narrow',Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;margin:0 0 .8rem;color:#f4f5f7}
+.nbbl-foot .nf-disc p{font-size:.8rem;line-height:1.6;color:#b7bcc6;margin:0 0 .75rem}
+.nbbl-foot a:focus-visible{outline:3px solid #f6ee16;outline-offset:3px}
+@media (max-width:860px){.nbbl-foot .nf-shell{grid-template-columns:1fr;gap:2rem;width:calc(100% - 32px)}}
+/* All sizes: full-width rows - logo + About NBBL, then IMPORTANT INFORMATION, then links at the bottom. */
+.nbbl-foot .nf-shell{grid-template-columns:1fr;gap:0}
+.nbbl-foot .nf-main{display:contents}
+.nbbl-foot .nf-brand{justify-self:start}
+.nbbl-foot .nf-disc{order:2;margin-top:2.25rem;padding-top:2.25rem;border-top:1px solid rgba(255,255,255,.14)}
+.nbbl-foot .nf-links{order:3;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.14)}
+</style>
+    <footer class="nbbl-foot">
+      <div class="nf-shell">
+        <div class="nf-main">
+          <a class="nf-brand" href="https://nobackboard.com"><img src="logo.png" alt="" width="46" height="46">NBBL</a>
+          <section class="nf-about" aria-labelledby="nf-about-h">
+            <h4 id="nf-about-h">About NBBL</h4>
+            <p>No Backboard Basketball League (NBBL) is a phygital sports and media company that turns its training gym into a content hub and uses AI to power the data infrastructure that brings a new sport from the court to screens everywhere. Founded by <a href="https://www.linkedin.com/in/mark-tee-armstrong-7a55b039/" target="_blank" rel="noopener">Mark Tee Armstrong</a>, NBBL trains players and films sessions at the Gilbert Showcase Gym in Gilbert, Arizona, and is now on the Road to the World's First NBBL Dunk Contest.</p>
+            <ul>
+              <li><strong>Watch and follow free:</strong> join as a fan at <a href="https://members.nobackboard.com/" data-portal-placement="footer_about">members.nobackboard.com</a>.</li>
+              <li><strong>Become a Founding Member:</strong> $20 one time, no auto-renewal. <em>Presale of future platform access. The member platform is in beta testing; target launch February 1, 2027, not guaranteed. Term November 1, 2026 – December 31, 2027. Not an investment. Full refund within 14 days.</em></li>
+              <li><strong>Train with NBBL:</strong> Four Session Development Evaluation for teams and schools, $1,700, at the Gilbert Showcase Gym, 1383 E Baseline Rd, Gilbert, AZ 85233. <a href="https://nobackboardbasketballgym.com/?package=school-eval#book">Book an evaluation</a></li>
+              <li><strong>Follow:</strong> <a href="https://www.instagram.com/nobackboards/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@nobackboards" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.youtube.com/@nobackboards" target="_blank" rel="noopener">YouTube</a> · <a href="https://x.com/nobackboards" target="_blank" rel="noopener">X</a> · <a href="https://www.facebook.com/nobackboards" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/company/no-backboard-basketball-league" target="_blank" rel="noopener">LinkedIn</a> (@nobackboards)</li>
+              <li><strong>Contact and press:</strong> <a href="https://www.linkedin.com/in/mark-tee-armstrong-7a55b039/" target="_blank" rel="noopener">Mark Tee Armstrong</a>, <a href="mailto:mark@nobackboard.com">mark@nobackboard.com</a></li>
+            </ul>
+            <p class="nf-about-org">No Backboard Basketball League LLC · Phoenix, Arizona</p>
+          </section>
+          <div class="nf-links">
+            <a href="https://nobackboard.com" rel="noopener noreferrer">NoBackboard.com</a>
+            <a href="https://members.nobackboard.com/" data-portal-placement="footer">Members Portal</a>
+            <a href="https://nobackboard.com/founding/terms" rel="noopener noreferrer">Membership Terms</a>
+            <a href="https://nobackboard.com/founding/lifetime-terms" rel="noopener noreferrer">Lifetime Terms</a>
+            <a href="https://nobackboard.com/founding/refund-policy" rel="noopener noreferrer">Refund Policy</a>
+            <a href="https://nobackboard.com/founding/privacy" rel="noopener noreferrer">Privacy Notice</a>
+            <a href="https://nobackboardbasketballgym.com/assets/NBBL%20Privacy%20Policy.pdf" rel="noopener noreferrer">General gym Privacy Policy</a>
+            <a href="https://nobackboard.com/founding/referral-credit-terms" rel="noopener noreferrer">Referral Credit Terms</a>
+            <a href="mailto:members@nobackboard.com">Contact</a>
+          </div>
+        </div>
+        <div class="nf-disc">
+          <h4>Important information</h4>
+          <p>Not an investment. A Founding Membership is a one-time purchase of a fan membership for the stated term. It is not a security, investment, loan or ownership interest in No Backboard Basketball League LLC, Peach Basket Development Enterprise Inc. or any affiliate, and it carries no right to profits, revenue or voting.</p>
+          <p>Presale. This presale is for future platform access. Benefits labeled "coming at launch" or "planned" are not yet available and may change. Target platform launch: February 1, 2027. This date is not guaranteed and may change. Term: November 1, 2026 – December 31, 2027.</p>
+          <p>Refunds. A full refund within 14 days of purchase, then no refunds except where required by law.</p>
+          <p>Nontransferable, except a one-time transfer to the account's registered authorized user at 18 and, for Lifetime, by will or trust.</p>
+          <p>Not NBA-affiliated. NBBL is an independent league and is not affiliated with, sponsored or endorsed by the National Basketball Association. References to NBA All-Star Weekend describe timing only.</p>
+          <p>Prices exclude applicable sales tax. Not a charitable donation.</p>
+        </div>
+      </div>
+    </footer>
+
+<script>
+(function () {
+    var lists = {
+        age_group: ['10U', '11U', '12U', '13U', '14U'],
+        tenure: ['First month', '1–2 months', '3 months or more'],
+        no_backboard_effect: ['Big improvement in shooting touch', 'Some improvement', 'Too early to tell', 'No noticeable difference', "It's been a challenge"],
+        interests: ['Skills training', 'Shooting clinics', 'Open gym', 'Small-group training', 'Showcase games', 'Livestreamed games'],
+        price_per_session: ['$25–$29', '$30–$34', '$35–$39', '$40 or more', 'Not sure yet'],
+        sessions_per_week: ['0', '1', '2', '3+'],
+        payment_pref: ['Pay per session', 'Monthly package (discounted)', 'Season or 3-month package']
+    };
+    var rates = [['court', 'Court and rim quality'], ['coaching', 'Practice structure'], ['clean', 'Cleanliness'], ['safety', 'Safety and supervision'], ['access', 'Location, parking and check-in'], ['schedule', 'Practice times']];
+
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function opt(name, val, type) { return '<label class="opt"><input type="' + type + '" name="' + name + '" value="' + esc(val) + '"><span>' + esc(val) + '</span></label>'; }
+    function range(n, s) { var a = []; for (var i = 0; i < n; i++) a.push(s + i); return a; }
+
+    document.querySelectorAll('.opts[data-name]').forEach(function (el) {
+        var n = el.dataset.name, t = el.hasAttribute('data-multi') ? 'checkbox' : 'radio';
+        el.innerHTML = lists[n].map(function (v) { return opt(n, v, t); }).join('');
+    });
+    document.querySelectorAll('.scale[data-name]').forEach(function (el) {
+        var n = el.dataset.name;
+        el.setAttribute('role', 'radiogroup');
+        el.innerHTML = range(+el.dataset.n, +(el.dataset.start || 1)).map(function (v) { return opt(n, v, 'radio'); }).join('');
+    });
+    document.getElementById('rates').innerHTML = rates.map(function (r) {
+        return '<div class="rate"><span>' + esc(r[1]) + '</span><div class="scale" role="radiogroup" aria-label="' + esc(r[1]) + '">' +
+            range(5, 1).map(function (v) { return opt('rate_' + r[0], v, 'radio'); }).join('') + '</div></div>';
+    }).join('');
+
+    var form = document.getElementById('survey-form');
+    var status = document.getElementById('survey-status');
+    var btn = document.getElementById('survey-submit');
+    var KEY = 'nbbl-azmagic-draft';
+
+    function collect() {
+        var out = {};
+        new FormData(form).forEach(function (v, k) {
+            if (k in out) out[k] = [].concat(out[k], v); else out[k] = v;
+        });
+        return out;
+    }
+    try {
+        var draft = JSON.parse(localStorage.getItem(KEY) || '{}');
+        Object.keys(draft).forEach(function (k) {
+            form.querySelectorAll('[name="' + CSS.escape(k) + '"]').forEach(function (e) {
+                if (e.type === 'radio' || e.type === 'checkbox') e.checked = [].concat(draft[k]).indexOf(e.value) > -1;
+                else e.value = draft[k];
+            });
+        });
+    } catch (e) {}
+    form.addEventListener('input', function () { try { localStorage.setItem(KEY, JSON.stringify(collect())); } catch (e) {} });
+    form.addEventListener('change', function (e) { var q = e.target.closest('.q.bad'); if (q) q.classList.remove('bad'); });
+
+    function valid() {
+        var first = null;
+        form.querySelectorAll('.q[data-req]').forEach(function (q) {
+            var inp = q.querySelector('input.field'), ok;
+            if (inp) ok = inp.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim()) : inp.value.trim() !== '';
+            else ok = !!q.querySelector('input:checked');
+            q.classList.toggle('bad', !ok);
+            if (!ok && !first) first = q;
+        });
+        if (first) {
+            first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            var i = first.querySelector('input'); if (i) i.focus({ preventScroll: true });
+        }
+        return !first;
+    }
+    function track(name) { try { if (window.trackEvent) window.trackEvent(name, { event_category: 'azmagic_survey', site: 'nobackboard.com' }); } catch (e) {} }
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        status.classList.remove('is-err');
+        if (!valid()) { status.textContent = 'A few required answers are missing.'; status.classList.add('is-err'); return; }
+        btn.disabled = true; status.textContent = 'Sending…';
+        fetch('/api/azmagic-survey', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(collect()) })
+            .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var er = new Error(j.error || 'Something went wrong.'); er.status = r.status; throw er; } return j; }); })
+            .then(function () {
+                try { localStorage.removeItem(KEY); } catch (e) {}
+                track('azmagic_survey_submit');
+                form.hidden = true;
+                var d = document.getElementById('survey-done'); d.classList.add('show'); d.focus();
+            })
+            .catch(function (err) {
+                btn.disabled = false;
+                status.textContent = err && (err.status === 409 || err.status === 422) ? err.message : "Sorry, that didn't go through. Please try again in a moment.";
+                status.classList.add('is-err');
+            });
+    });
+})();
+</script>
+<script src="/ga-config.js"></script>
+<script defer src="/ga-analytics.js"></script>
+</body>
+</html>
