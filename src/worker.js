@@ -437,6 +437,15 @@ export default {
       h.set('Strict-Transport-Security', 'max-age=63072000');
       return new Response(r.body, { status: r.status, headers: h });
     }
+    // NBBL Contributor Agreement (legal page): nobackboard.com/contributor-agreement
+    if (url.pathname === '/contributor-agreement' || url.pathname === '/contributor-agreement/') {
+      const r = await env.ASSETS.fetch(new Request(new URL('/contributor-agreement.html', url), request));
+      const h = new Headers(r.headers);
+      h.set('Content-Type', 'text/html; charset=utf-8');
+      h.set('Cache-Control', 'public, max-age=0, must-revalidate');
+      h.set('Strict-Transport-Security', 'max-age=63072000');
+      return new Response(r.body, { status: r.status, headers: h });
+    }
     // AI discovery file (llmstxt.org). Served from the static llms.txt asset with explicit headers.
     if (url.pathname === '/llms.txt') {
       const r = await env.ASSETS.fetch(new Request(new URL('/llms.txt', url), request));
