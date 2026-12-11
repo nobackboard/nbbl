@@ -46,7 +46,17 @@
         li { margin:6px 0; }
         strong { color:#fff; }
         .foot { border-top:1px solid var(--line); margin-top:48px; padding-top:22px; color:var(--mute); font-size:.9rem; }
-        @media print { .nav, nav.toc { display:none; } body { background:#fff; color:#000; } main { padding-top:0; } section p, section li, .lead p, strong { color:#000; } a { color:#000; } }
+        .form4-callout { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; border:1px solid var(--line); border-radius:14px; background:var(--panel); padding:14px 16px; }
+        .form4-callout span { color:var(--mute); font-size:.92rem; }
+        .form4-btn { display:inline-flex; align-items:center; min-height:44px; padding:0 20px; border-radius:999px; border:0; background:var(--yellow); color:#000; font:700 .85rem/1.1 'Inter',sans-serif; text-transform:uppercase; letter-spacing:.04em; cursor:pointer; }
+        dialog.form4 { width:min(900px, 96vw); height:min(92vh, 1100px); max-width:none; max-height:none; padding:0; border:1px solid var(--line); border-radius:16px; background:var(--panel); color:var(--ink); overflow:hidden; }
+        dialog.form4::backdrop { background:rgba(0,0,0,.72); }
+        .form4-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; border-bottom:1px solid var(--line); }
+        .form4-bar strong { font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.02em; }
+        .form4-bar .links { display:flex; align-items:center; gap:14px; font-size:.88rem; }
+        .form4-close { min-height:40px; padding:0 16px; border-radius:999px; border:1px solid var(--line); background:transparent; color:#fff; font:700 .8rem/1 'Inter',sans-serif; text-transform:uppercase; cursor:pointer; }
+        dialog.form4 iframe { display:block; width:100%; height:calc(100% - 62px); border:0; background:#fff; }
+        @media print { .nav, nav.toc, .form4-callout, dialog.form4 { display:none; } body { background:#fff; color:#000; } main { padding-top:0; } section p, section li, .lead p, strong { color:#000; } a { color:#000; } }
     </style>
 </head>
 <body>
@@ -132,11 +142,12 @@
 </section>
 <section id="s9"><h2>9. Confidentiality and personal information</h2>
 <p>You may see nonpublic information through NBBL's systems, including unpublished footage and the names of people who appear in it, some of whom are minors. Keep it confidential and use it only to make Submissions. Do not share, download or keep copies of other people's footage beyond what your work for NBBL requires, and delete any you no longer need when NBBL asks.</p>
-<p>NBBL handles the personal information you give it (and a Guardian's) as described in NBBL's privacy notice at <a href="https://nobackboard.com/founding/privacy">https://nobackboard.com/founding/privacy</a>. For a minor, NBBL collects only what it needs to run the contributor account, and the Guardian may ask to see, correct or delete it at <a href="mailto:members@nobackboard.com">members@nobackboard.com</a>.</p>
+<p>NBBL handles the personal information you give it (and a Guardian's) as described in NBBL's privacy notice at <a href="https://nobackboard.com/founding/privacy" target="_blank" rel="noopener">https://nobackboard.com/founding/privacy</a>. For a minor, NBBL collects only what it needs to run the contributor account, and the Guardian may ask to see, correct or delete it at <a href="mailto:members@nobackboard.com">members@nobackboard.com</a>.</p>
 </section>
 <section id="s10"><h2>10. Relationship, safety and equipment</h2>
 <p>You are an independent contributor (and not an employee, partner, or agent of NBBL). Unpaid contributors choose if, when and what to film on their own schedule. You may not speak for NBBL or make commitments on its behalf. You pay your own costs, including your phone, equipment and data.</p>
-<p><strong>Safety and facility rules.</strong> When you film at NBBL's gym (including Gilbert Showcase Gym at Eduprize Charter School) or at any NBBL event, you must follow all facility and safety rules, including staff instructions about where you may stand and film, and you must sign NBBL's Form 4 waiver before filming. Filming courtside means being close to active play. You understand and accept the risk of bodily injury while filming, and the risk of loss of or damage to your own phone, camera or other equipment. Neither NBBL, its parent company Peach Basket Development Enterprises Corp., nor any venue landlord (including Eduprize Schools, Inc.) is responsible for your personal equipment.</p>
+<p><strong>Safety and facility rules.</strong> When you film at NBBL's gym (including Gilbert Showcase Gym at Eduprize Charter School) or at any NBBL event, you must follow all facility and safety rules, including staff instructions about where you may stand and film, and you must sign NBBL's <a href="https://waiver.smartwaiver.com/w/kov9as4lcraiizdh6yyvkw/web/" class="form4-open" target="_blank" rel="noopener">Form 4 waiver</a> before filming. Filming courtside means being close to active play. You understand and accept the risk of bodily injury while filming, and the risk of loss of or damage to your own phone, camera or other equipment. Neither NBBL, its parent company Peach Basket Development Enterprises Corp., nor any venue landlord (including Eduprize Schools, Inc.) is responsible for your personal equipment.</p>
+<p class="form4-callout"><button type="button" class="form4-btn form4-open-btn">Sign Form 4</button> <span>Opens NBBL's Form 4 here, so you can sign it without leaving this page.</span></p>
 </section>
 <section id="s11"><h2>11. Ending participation</h2>
 <p>Either side may end your participation at any time by notice, including email. NBBL may suspend your account at any time. Ending stops future Submissions only: the license in section 3 continues for Submissions already made (subject only to the forward-only stop on new uses after a decline or no answer at 18 under section 1). After your participation ends, the turning-18 provisions of section 1, and sections 3, 4, 5, 8, 9, 10 (as to the safety, risk and equipment terms), 11, 12 and 13 continue in effect. When your participation ends, you must stop using NBBL's submission tools and, if NBBL asks, delete other people's footage you received through NBBL.</p>
@@ -151,9 +162,36 @@
 <p>Arizona law governs this agreement, without regard to conflict-of-law rules that would choose another law. The state and federal courts located in Maricopa County, Arizona have exclusive venue, and both sides consent to personal jurisdiction there. If any part of this agreement is unenforceable, the rest stays in effect, and that part is enforced as far as the law allows. You may not assign this agreement; NBBL may assign it, and the license, to a successor or affiliate. This is the entire agreement about Submissions, except a separate signed writing under section 8.</p>
 <p>Questions and notices: <a href="mailto:members@nobackboard.com">members@nobackboard.com</a>.</p>
 </section>
-        <p class="foot">No Backboard Basketball League LLC · Questions and notices: <a href="mailto:members@nobackboard.com">members@nobackboard.com</a> · <a href="https://nobackboard.com/founding/privacy">Privacy Notice</a></p>
+        <p class="foot">No Backboard Basketball League LLC · Questions and notices: <a href="mailto:members@nobackboard.com">members@nobackboard.com</a> · <a href="https://nobackboard.com/founding/privacy" target="_blank" rel="noopener">Privacy Notice</a></p>
     </article>
 </main>
+<dialog class="form4" id="form4-dialog" aria-labelledby="form4-title">
+    <div class="form4-bar">
+        <strong id="form4-title">NBBL Form 4</strong>
+        <div class="links">
+            <a href="https://waiver.smartwaiver.com/w/kov9as4lcraiizdh6yyvkw/web/" target="_blank" rel="noopener">Open in a new tab</a>
+            <button type="button" class="form4-close" id="form4-close">Close</button>
+        </div>
+    </div>
+    <iframe id="form4-frame" title="NBBL Form 4 on Smartwaiver" loading="lazy"></iframe>
+</dialog>
+<script>
+(function () {
+    var F4 = 'https://waiver.smartwaiver.com/w/kov9as4lcraiizdh6yyvkw/web/';
+    var dlg = document.getElementById('form4-dialog');
+    var frame = document.getElementById('form4-frame');
+    if (!dlg || typeof dlg.showModal !== 'function') return; // old browsers: links open Form 4 in a new tab
+    function open(e) {
+        if (e) e.preventDefault();
+        if (!frame.getAttribute('src')) frame.setAttribute('src', F4);
+        dlg.showModal();
+        try { if (window.gtag) window.gtag('event', 'form4_open', { page: 'contributor-agreement' }); } catch (err) {}
+    }
+    document.querySelectorAll('.form4-open, .form4-open-btn').forEach(function (el) { el.addEventListener('click', open); });
+    document.getElementById('form4-close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
 <script src="/ga-config.js"></script>
 <script defer src="/ga-analytics.js"></script>
 </body>
