@@ -361,6 +361,16 @@ async function handleAzMagicSurvey(request, env) {
   }
 }
 
+// Serves a static .html asset at a clean path with the site's page headers.
+async function servePage(env, url, request, file) {
+  const r = await env.ASSETS.fetch(new Request(new URL(file, url), request));
+  const h = new Headers(r.headers);
+  h.set('Content-Type', 'text/html; charset=utf-8');
+  h.set('Cache-Control', 'public, max-age=0, must-revalidate');
+  h.set('Strict-Transport-Security', 'max-age=63072000');
+  return new Response(r.body, { status: r.status, headers: h });
+}
+
 // ---- /api/youtube-shorts: latest Shorts from @nobackboards for the homepage Watch section ----
 // YouTube's public "Shorts" uploads playlist = "UUSH" + channel ID without its "UC" prefix.
 // Its RSS feed needs no API key and lists the newest Shorts first (up to 15).
@@ -428,6 +438,9 @@ export default {
     if (url.pathname === '/api/contact') return handleContact(request, env);
     if (url.pathname === '/api/youtube-shorts') return handleYouTubeShorts(request, ctx);
     if (url.pathname === '/api/azmagic-survey') return handleAzMagicSurvey(request, env);
+    // Free fan sign-up page (opens the NBBL MEMBERS sign-up in a pop-up), then the Founding Member benefits page
+    if (url.pathname === '/fan' || url.pathname === '/fan/') return servePage(env, url, request, '/fan.html');
+    if (url.pathname === '/gotofounder' || url.pathname === '/gotofounder/') return servePage(env, url, request, '/gotofounder.html');
     // AZ Magic family survey page: nobackboard.com/azmagic
     if (url.pathname === '/azmagic' || url.pathname === '/azmagic/') {
       const r = await env.ASSETS.fetch(new Request(new URL('/azmagic.html', url), request));
