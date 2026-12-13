@@ -115,12 +115,79 @@ h1{font-family:"Barlow Condensed","Oswald","Arial Narrow",Impact,sans-serif}
 
 </main>
 
-<footer style="border-top: 1px solid rgba(255,255,255,0.14)">
-<div style="max-width: 1100px; margin: 0 auto; padding: 28px 24px 40px; font-size: 12px; line-height: 1.7; color: #b7bcc6; display: flex; flex-direction: column; gap: 10px">
-<p id="disclosure" style="margin: 0">This is a presale of future platform access. The NBBL member platform is not live yet. Not an investment: no equity, profit share, voting or financial return. Not a charitable donation. Nontransferable, except a one-time transfer to the registered authorized user at 18 and, for Lifetime, by will or trust. Arizona buyers pay 8.3% sales tax. Not affiliated with, sponsored or endorsed by the NBA.</p>
-<p style="margin: 0"><a href="/founding/terms" style="color: #b7bcc6">Membership Terms</a> · <a href="/founding/refund-policy" style="color: #b7bcc6">Refund Policy</a> · <a href="/founding/privacy" style="color: #b7bcc6">Privacy Notice</a> · <a href="mailto:members@nobackboard.com" style="color: #b7bcc6">members@nobackboard.com</a></p>
-</div>
-</footer>
+<!-- Footer (same as the homepage, index.html) -->
+<style>
+.nbbl-foot{border-top:1px solid rgba(255,255,255,.14);padding:4rem 0 3rem;background:#05060a;color:#f4f5f7;font:16px/1.6 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:left}
+.nbbl-foot *{box-sizing:border-box}
+.nbbl-foot .nf-shell{width:min(1240px,calc(100% - 56px));margin:auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem}
+.nbbl-foot .nf-brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:#f4f5f7;font:800 1.55rem/1 'Barlow Condensed','Oswald','Arial Narrow',Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.nbbl-foot .nf-brand img{width:46px;height:46px;object-fit:contain;display:block}
+.nbbl-foot .nf-about{margin:1.5rem 0 0}
+.nbbl-foot .nf-about h4{font:800 1.4rem/.92 'Barlow Condensed','Oswald','Arial Narrow',Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;margin:0 0 .8rem;color:#f4f5f7}
+.nbbl-foot .nf-about p,.nbbl-foot .nf-about li{font-size:.85rem;line-height:1.6;color:#b7bcc6}
+.nbbl-foot .nf-about p{margin:0 0 .75rem}
+.nbbl-foot .nf-about ul{list-style:none;margin:0 0 .75rem;padding:0}
+.nbbl-foot .nf-about li{margin:0 0 .5rem;padding-left:.9rem;position:relative}
+.nbbl-foot .nf-about li::before{content:"";position:absolute;left:0;top:.68em;width:.3rem;height:.3rem;border-radius:50%;background:#E70910}
+.nbbl-foot .nf-about strong{color:#f4f5f7;font-weight:700}
+.nbbl-foot .nf-about em{display:block;font-size:.78rem;margin-top:.2rem}
+.nbbl-foot .nf-about a{color:#b7bcc6;text-decoration:underline;text-underline-offset:2px}
+.nbbl-foot .nf-about a:hover{color:#fff}
+.nbbl-foot .nf-about .nf-about-org{font-size:.8rem;margin:0}
+.nbbl-foot .nf-links{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin-top:1rem}
+.nbbl-foot .nf-links a{font-size:.85rem;color:#b7bcc6;padding:.5rem 0;display:inline-block;text-decoration:underline;text-underline-offset:2px}
+.nbbl-foot .nf-links a:hover{color:#fff}
+.nbbl-foot .nf-disc h4{font:800 1.4rem/.92 'Barlow Condensed','Oswald','Arial Narrow',Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;margin:0 0 .8rem;color:#f4f5f7}
+.nbbl-foot .nf-disc p{font-size:.8rem;line-height:1.6;color:#b7bcc6;margin:0 0 .75rem}
+.nbbl-foot a:focus-visible{outline:3px solid #f6ee16;outline-offset:3px}
+@media (max-width:860px){.nbbl-foot .nf-shell{grid-template-columns:1fr;gap:2rem;width:calc(100% - 32px)}}
+/* All sizes: full-width rows - logo + About NBBL, then IMPORTANT INFORMATION, then links at the bottom. */
+.nbbl-foot .nf-shell{grid-template-columns:1fr;gap:0}
+.nbbl-foot .nf-main{display:contents}
+.nbbl-foot .nf-brand{justify-self:start}
+.nbbl-foot .nf-disc{order:2;margin-top:2.25rem;padding-top:2.25rem;border-top:1px solid rgba(255,255,255,.14)}
+.nbbl-foot .nf-links{order:3;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.14)}
+</style>
+<footer class="nbbl-foot">
+      <div class="nf-shell">
+        <div class="nf-main">
+          <a class="nf-brand" href="https://nobackboard.com"><img src="/logo.png" alt="" width="46" height="46">NBBL</a>
+          <section class="nf-about" aria-labelledby="nf-about-h">
+            <h4 id="nf-about-h">About NBBL</h4>
+            <p>No Backboard Basketball League (NBBL) is a phygital sports and media company that turns its training gym into a content hub and uses AI to power the data infrastructure that brings a new sport from the court to screens everywhere. Founded by <a href="https://www.linkedin.com/in/mark-tee-armstrong-7a55b039/" target="_blank" rel="noopener">Mark Tee Armstrong</a>, NBBL trains players and films sessions at the Gilbert Showcase Gym in Gilbert, Arizona, and is now on the Road to the World's First NBBL Dunk Contest.</p>
+            <ul>
+              <li><strong>Watch and follow free:</strong> join as a fan at <a href="https://members.nobackboard.com/" data-portal-placement="footer_about">members.nobackboard.com</a>.</li>
+              <li><strong>Become a Founding Member:</strong> $20 one time, no auto-renewal. <em>Presale of future platform access. The member platform is in beta testing; target launch February 1, 2027, not guaranteed. Term November 1, 2026 – December 31, 2027. Not an investment. Full refund within 14 days.</em></li>
+              <li><strong>Train with NBBL:</strong> Four Session Development Evaluation for teams and schools, $1,700, at the Gilbert Showcase Gym, 1383 E Baseline Rd, Gilbert, AZ 85233. <a href="https://nobackboardbasketballgym.com/?package=school-eval#book">Book an evaluation</a></li>
+              <li><strong>Follow:</strong> <a href="https://www.instagram.com/nobackboards/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@nobackboards" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.youtube.com/@nobackboards" target="_blank" rel="noopener">YouTube</a> · <a href="https://x.com/nobackboards" target="_blank" rel="noopener">X</a> · <a href="https://www.facebook.com/nobackboards" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/company/no-backboard-basketball-league" target="_blank" rel="noopener">LinkedIn</a> (@nobackboards)</li>
+              <li><strong>Contact and press:</strong> <a href="https://www.linkedin.com/in/mark-tee-armstrong-7a55b039/" target="_blank" rel="noopener">Mark Tee Armstrong</a>, <a href="mailto:mark@nobackboard.com">mark@nobackboard.com</a></li>
+            </ul>
+            <p class="nf-about-org">No Backboard Basketball League LLC · Phoenix, Arizona</p>
+          </section>
+          <div class="nf-links">
+            <a href="https://nobackboard.com" rel="noopener noreferrer">NoBackboard.com</a>
+            <a href="https://members.nobackboard.com/" data-portal-placement="footer">Members Portal</a>
+            <a href="https://nobackboard.com/founding/terms" rel="noopener noreferrer">Membership Terms</a>
+            <a href="https://nobackboard.com/founding/lifetime-terms" rel="noopener noreferrer">Lifetime Terms</a>
+            <a href="https://nobackboard.com/founding/refund-policy" rel="noopener noreferrer">Refund Policy</a>
+            <a href="https://nobackboard.com/founding/privacy" rel="noopener noreferrer">Privacy Notice</a>
+            <a href="https://nobackboardbasketballgym.com/assets/NBBL%20Privacy%20Policy.pdf" rel="noopener noreferrer">General gym Privacy Policy</a>
+            <a href="https://nobackboard.com/founding/referral-credit-terms" rel="noopener noreferrer">Referral Credit Terms</a>
+            <a href="/contributor-agreement">Contributor Agreement</a>
+            <a href="mailto:members@nobackboard.com">Contact</a>
+          </div>
+        </div>
+        <div class="nf-disc" id="disclosure">
+          <h4>Important information</h4>
+          <p>Not an investment. A Founding Membership is a one-time purchase of a fan membership for the stated term. It is not a security, investment, loan or ownership interest in No Backboard Basketball League LLC, Peach Basket Development Enterprise Inc. or any affiliate, and it carries no right to profits, revenue or voting.</p>
+          <p>Presale. This presale is for future platform access. Benefits labeled "coming at launch" or "planned" are not yet available and may change. Target platform launch: February 1, 2027. This date is not guaranteed and may change. Term: November 1, 2026 – December 31, 2027.</p>
+          <p>Refunds. A full refund within 14 days of purchase, then no refunds except where required by law.</p>
+          <p>Nontransferable, except a one-time transfer to the account's registered authorized user at 18 and, for Lifetime, by will or trust.</p>
+          <p>Not NBA-affiliated. NBBL is an independent league and is not affiliated with, sponsored or endorsed by the National Basketball Association. References to NBA All-Star Weekend describe timing only.</p>
+          <p>Prices exclude applicable sales tax. Not a charitable donation.</p>
+        </div>
+      </div>
+    </footer>
 
 </div>
 
