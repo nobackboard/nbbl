@@ -361,6 +361,78 @@ async function handleAzMagicSurvey(request, env) {
   }
 }
 
+// ---- /api/fan-signup: free fan sign-up (nobackboard.com/fan) ----
+// Adds the email to HubSpot through the same public form as Join the Movement, then (with
+// HUBSPOT_PRIVATE_APP_TOKEN) attaches a "Fan sign-up" Note so fans can be found in HubSpot.
+// If HubSpot refuses, the sign-up is emailed to members@nobackboard.com so it is not lost.
+async function handleFanSignup(request, env) {
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+  if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+
+  let body;
+  try {
+    const raw = await request.text();
+    if (raw.length > 5000) return json({ error: 'Too large.' }, 413);
+    body = raw ? JSON.parse(raw) : {};
+  } catch {
+    return json({ error: 'Invalid JSON body.' }, 400);
+  }
+  if (!body || typeof body !== 'object') body = {};
+  if (surveyValue(body._gotcha)) return json({ ok: true });
+
+  const email = surveyValue(body.email).slice(0, 254).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'Please enter a valid email address.' }, 400);
+  const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']
+    .map((k) => [k, surveyValue(body[k]).slice(0, 200)])
+    .filter(([, v]) => v);
+
+  let hubspotSync = 'failed';
+  try {
+    await syncHubSpotForm(env, request, { name: '', email, message: '', hutk: getCookie(request, 'hubspotutk') });
+    hubspotSync = 'ok';
+  } catch (err) {
+    console.error('[fan-signup] HubSpot sync failed:', err && err.message ? err.message : err);
+  }
+
+  const noteHtml =
+    '<p><strong>Fan sign-up (nobackboard.com/fan)</strong></p><p>Free fan account. Sent on to the Founding Member benefits page (/gotofounder).</p>' +
+    (utm.length ? '<p>' + utm.map(([k, v]) => `${escapeHtml(k)}: ${escapeHtml(v)}`).join('<br>') + '</p>' : '');
+  const hubspotNote = hubspotSync === 'ok' ? await addHubSpotNote(env, email, noteHtml) : 'skipped';
+
+  let emailed = false;
+  if (hubspotSync !== 'ok' && env.RESEND_API_KEY) {
+    try {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          from: env.RESEND_FROM_EMAIL || DEFAULT_FROM,
+          to: CONTACT_TO,
+          reply_to: email,
+          subject: `NBBL fan sign-up [NOT in HubSpot] — ${email}`,
+          text: ['Fan sign-up from nobackboard.com/fan. HubSpot did not accept it; please add this contact by hand.', '', `Email: ${email}`, ...utm.map(([k, v]) => `${k}: ${v}`)].join('\n'),
+        }),
+      });
+      emailed = res.ok;
+      if (!res.ok) console.error('[fan-signup] Resend failed:', res.status, (await res.text()).slice(0, 300));
+    } catch (err) {
+      console.error('[fan-signup] Resend error:', err && err.message ? err.message : err);
+    }
+  }
+  if (hubspotSync !== 'ok' && !emailed) return json({ error: 'Something went wrong. Please try again.' }, 500);
+  return json({ ok: true, hubspotSync, hubspotNote, emailed });
+}
+
+// Serves a static .html asset at a clean path with the site's page headers.
+async function servePage(env, url, request, file) {
+  const r = await env.ASSETS.fetch(new Request(new URL(file, url), request));
+  const h = new Headers(r.headers);
+  h.set('Content-Type', 'text/html; charset=utf-8');
+  h.set('Cache-Control', 'public, max-age=0, must-revalidate');
+  h.set('Strict-Transport-Security', 'max-age=63072000');
+  return new Response(r.body, { status: r.status, headers: h });
+}
+
 // ---- /api/youtube-shorts: latest Shorts from @nobackboards for the homepage Watch section ----
 // YouTube's public "Shorts" uploads playlist = "UUSH" + channel ID without its "UC" prefix.
 // Its RSS feed needs no API key and lists the newest Shorts first (up to 15).
@@ -428,6 +500,10 @@ export default {
     if (url.pathname === '/api/contact') return handleContact(request, env);
     if (url.pathname === '/api/youtube-shorts') return handleYouTubeShorts(request, ctx);
     if (url.pathname === '/api/azmagic-survey') return handleAzMagicSurvey(request, env);
+    if (url.pathname === '/api/fan-signup') return handleFanSignup(request, env);
+    // Free fan sign-up page, then the Founding Member benefits page it sends fans to
+    if (url.pathname === '/fan' || url.pathname === '/fan/') return servePage(env, url, request, '/fan.html');
+    if (url.pathname === '/gotofounder' || url.pathname === '/gotofounder/') return servePage(env, url, request, '/gotofounder.html');
     // AZ Magic family survey page: nobackboard.com/azmagic
     if (url.pathname === '/azmagic' || url.pathname === '/azmagic/') {
       const r = await env.ASSETS.fetch(new Request(new URL('/azmagic.html', url), request));
