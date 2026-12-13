@@ -47,6 +47,18 @@ button.join[disabled]{opacity:.6;cursor:wait}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 ul.ticks{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;color:#f4f5f7}
 ul.ticks li{display:flex;align-items:center;gap:8px}
+dialog.signup{width:calc(100% - 2rem);max-width:460px;max-height:calc(100svh - 2rem);padding:0;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:#0b0b0b;color:#f4f5f7;overflow:hidden}
+dialog.signup::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(4px)}
+.sheet{position:relative;display:flex;flex-direction:column;max-height:calc(100svh - 2rem)}
+.sheet-scroll{overflow-y:auto}
+.sheet iframe{display:block;width:100%;height:560px;border:0;background:#0b0b0b}
+.close{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#f4f5f7;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.close:hover{background:rgba(255,255,255,.18)}
+.loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#b7bcc6;font-size:14px;pointer-events:none}
+.next{display:none;border-top:1px solid rgba(255,255,255,.14);padding:16px 24px;background:#11131a}
+.next.show{display:block}
+.next a{display:flex;align-items:center;justify-content:center;min-height:52px;background:#f21d2f;color:#fff;font-weight:800;font-size:16px;letter-spacing:.04em;text-decoration:none;border-radius:2px}
+.next a:hover{background:#d9142a}
 footer{border-top:1px solid rgba(255,255,255,.14)}
 footer .wrap{max-width:1200px;padding:20px 24px;font-size:12px;color:#b7bcc6;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
@@ -72,9 +84,8 @@ footer .wrap{max-width:1200px;padding:20px 24px;font-size:12px;color:#b7bcc6;dis
 <input id="fan-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
 <button class="join" type="submit">JOIN FREE</button>
 </div>
-<div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
 <p class="msg" id="fan-msg" role="alert" aria-live="polite"></p>
-<p class="fine">Free fan account. You must be 13 or older. We'll email you NBBL updates; unsubscribe anytime. <a href="/founding/privacy">Privacy Notice</a></p>
+<p class="fine">Free fan account on NBBL MEMBERS. Accounts are for adults 18+; a parent or guardian can add a teen (13–17). <a href="/founding/privacy">Privacy Notice</a></p>
 </form>
 
 <ul class="ticks">
@@ -85,6 +96,14 @@ footer .wrap{max-width:1200px;padding:20px 24px;font-size:12px;color:#b7bcc6;dis
 </div>
 </main>
 
+<dialog class="signup" id="signup-dialog" aria-label="Create your free fan account">
+<div class="sheet">
+<button type="button" class="close" id="signup-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<div class="sheet-scroll"><div style="position:relative"><div class="loading" id="signup-loading">Loading sign-up…</div><iframe id="signup-frame" title="Create your free fan account on NBBL MEMBERS"></iframe></div></div>
+<div class="next" id="signup-next"><a href="/gotofounder">NEXT: FOUNDING MEMBER BENEFITS &rarr;</a></div>
+</div>
+</dialog>
+
 <footer>
 <div class="wrap">
 <span>No Backboard Basketball League LLC · Phoenix, Arizona</span>
@@ -94,10 +113,18 @@ footer .wrap{max-width:1200px;padding:20px 24px;font-size:12px;color:#b7bcc6;dis
 
 <script>
 (function () {
+  // The email typed here opens the NBBL MEMBERS sign-up (members.nobackboard.com/signup/embed) in a pop-up.
+  // That page does the real sign-up: name, date of birth (18+), consent, HubSpot contact and a sign-in link.
+  var MEMBERS = 'https://members.nobackboard.com';
   var form = document.getElementById('fan-form');
   var input = document.getElementById('fan-email');
   var msg = document.getElementById('fan-msg');
-  var btn = form.querySelector('button.join');
+  var dialog = document.getElementById('signup-dialog');
+  var frame = document.getElementById('signup-frame');
+  var loading = document.getElementById('signup-loading');
+  var nextBar = document.getElementById('signup-next');
+  var signedUp = false;
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     msg.textContent = '';
@@ -107,24 +134,41 @@ footer .wrap{max-width:1200px;padding:20px 24px;font-size:12px;color:#b7bcc6;dis
       input.focus();
       return;
     }
-    var params = new URLSearchParams(location.search);
-    var payload = { email: email, _gotcha: form.elements._gotcha.value };
-    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { if (params.get(k)) payload[k] = params.get(k); });
-    btn.disabled = true;
-    btn.textContent = 'JOINING…';
-    fetch('/api/fan-signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
-      .then(function (res) {
-        if (!res.ok || !res.d.ok) throw new Error(res.d.error || 'Something went wrong. Please try again.');
-        try { if (window.gtag) window.gtag('event', 'sign_up', { method: 'fan_page' }); } catch (_) {}
-        try { sessionStorage.setItem('nbbl_fan_joined', '1'); } catch (_) {}
-        location.href = '/gotofounder';
-      })
-      .catch(function (err) {
-        msg.textContent = err.message || 'Something went wrong. Please try again.';
-        btn.disabled = false;
-        btn.textContent = 'JOIN FREE';
-      });
+    signedUp = false;
+    nextBar.classList.remove('show');
+    loading.style.display = '';
+    frame.style.height = '560px';
+    frame.src = MEMBERS + '/signup/embed?email=' + encodeURIComponent(email);
+    try { if (window.gtag) window.gtag('event', 'sign_up_start', { method: 'fan_page' }); } catch (_) {}
+    if (typeof dialog.showModal === 'function') {
+      dialog.showModal();
+      document.documentElement.style.overflow = 'hidden';
+    } else {
+      // Very old browsers without <dialog>: open the sign-up page itself.
+      location.href = frame.src;
+    }
+  });
+
+  frame.addEventListener('load', function () { loading.style.display = 'none'; });
+
+  window.addEventListener('message', function (e) {
+    if (e.origin !== MEMBERS || !e.data || e.data.type !== 'nbbl-signup') return;
+    if (typeof e.data.height === 'number' && e.data.height > 0) {
+      frame.style.height = Math.min(Math.max(e.data.height, 200), 2000) + 'px';
+    }
+    if (e.data.step === 'sent') {
+      // Account created (or already existed) and a sign-in link was emailed.
+      signedUp = true;
+      try { sessionStorage.setItem('nbbl_fan_joined', '1'); } catch (_) {}
+      nextBar.classList.add('show');
+    }
+  });
+
+  document.getElementById('signup-close').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', function () {
+    document.documentElement.style.overflow = '';
+    if (signedUp) location.href = '/gotofounder';
   });
 })();
 </script>
