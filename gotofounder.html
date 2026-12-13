@@ -85,7 +85,9 @@ h1{font-family:"Barlow Condensed","Oswald","Arial Narrow",Impact,sans-serif}
 </section>
 
 <section id="road" aria-label="Road to the World's First NBBL Dunk Contest">
-<iframe id="road-frame" src="https://members.nobackboard.com/road/embed" title="Road to the World's First NBBL Dunk Contest" loading="lazy" style="display: block; width: 100%; height: 760px; border: 0; background: #07080c"></iframe>
+<div id="road-box" style="position: relative; overflow: hidden; height: 760px">
+<iframe id="road-frame" src="https://members.nobackboard.com/road/embed" title="Road to the World's First NBBL Dunk Contest" loading="lazy" style="display: block; width: 100%; height: 760px; border: 0; background: #07080c; transform-origin: 0 0"></iframe>
+</div>
 </section>
 
 <section style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding-top: 8px">
@@ -110,13 +112,37 @@ try { if (sessionStorage.getItem('nbbl_fan_joined') === '1') document.getElement
 <script>
 // The Road comes from members.nobackboard.com/road/embed (same live count and stop details as the members site).
 // It reports its height so the frame fits, and when a stop's pop-up opens we scroll the frame's middle into view.
+// The Road puts the video beside the map once its frame is 1024px wide. On desktops where the column is
+// narrower than that (but wider than DESKTOP_MIN), the frame is laid out 1040px wide and scaled down to
+// fit, so the video still sits next to the map. Phones and small tablets get the stacked layout.
 (function () {
+  var WIDE = 1040, DESKTOP_MIN = 880;
+  var box = document.getElementById('road-box');
   var frame = document.getElementById('road-frame');
+  var contentH = 760;
+  function layout() {
+    var avail = box.clientWidth;
+    var scale = 1;
+    if (avail < WIDE && avail >= DESKTOP_MIN) {
+      scale = avail / WIDE;
+      frame.style.width = WIDE + 'px';
+    } else {
+      frame.style.width = '100%';
+    }
+    frame.style.transform = scale === 1 ? '' : 'scale(' + scale + ')';
+    frame.style.height = contentH + 'px';
+    box.style.height = Math.ceil(contentH * scale) + 'px';
+  }
+  window.addEventListener('resize', layout);
+  layout();
   window.addEventListener('message', function (e) {
     if (e.origin !== 'https://members.nobackboard.com' || !e.data || e.data.type !== 'nbbl-road') return;
-    if (typeof e.data.height === 'number' && e.data.height > 0) frame.style.height = Math.min(Math.max(e.data.height, 300), 4000) + 'px';
+    if (typeof e.data.height === 'number' && e.data.height > 0) {
+      contentH = Math.min(Math.max(e.data.height, 300), 4000);
+      layout();
+    }
     if (e.data.modal === 'open') {
-      var r = frame.getBoundingClientRect();
+      var r = box.getBoundingClientRect();
       var mid = window.scrollY + r.top + r.height / 2 - window.innerHeight / 2;
       window.scrollTo({ top: Math.max(0, mid), behavior: 'smooth' });
     }
