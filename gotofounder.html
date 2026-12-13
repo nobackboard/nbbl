@@ -63,7 +63,7 @@ h1{font-family:"Barlow Condensed","Oswald","Arial Narrow",Impact,sans-serif}
 <div style="flex: 0 1 340px; min-width: 0; margin: 0 auto">
 <div id="hero-video" style="position: relative; width: 100%; max-width: 340px; margin: 0 auto; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #000; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 20px 60px rgba(0,0,0,0.6)">
 <button type="button" id="hero-play" aria-label="Play The Road to the World's First NBBL Dunk Contest" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: #000; cursor: pointer">
-<img src="https://i.ytimg.com/vi/EhojXyP1UXk/hqdefault.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<img src="/fan-assets/founding-video/poster.webp" alt="" width="720" height="1280" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
 <span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 20px; display: flex; align-items: center; gap: 14px; background: rgba(7,8,12,0.85); text-align: left">
 <span style="width: 56px; height: 56px; border-radius: 50%; background: #f21d2f; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M6 3l13 8-13 8z" fill="#ffffff"></path></svg></span>
 <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800; font-size: 15px; color: #ffffff">The Road to the Dunk Contest</span><span style="font-size: 13px; color: #b7bcc6">Watch before you join</span></span>
@@ -198,13 +198,13 @@ h1{font-family:"Barlow Condensed","Oswald","Arial Narrow",Impact,sans-serif}
 try { if (sessionStorage.getItem('nbbl_fan_joined') === '1') document.getElementById('joined-banner').hidden = false; } catch (_) {}
 </script>
 <script>
-// Hero video: the Road announcement (YouTube EhojXyP1UXk, same as on members.nobackboard.com), loaded only on play.
+// Hero video: the Founding Membership promo with the NBBL MC host (YouTube 3ue7ah-Y18E, vertical 9:16), loaded only on play.
 (function () {
   var box = document.getElementById('hero-video');
   function play() {
     if (box.querySelector('iframe')) return;
     var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/EhojXyP1UXk?rel=0&modestbranding=1&playsinline=1&autoplay=1';
+    f.src = 'https://www.youtube-nocookie.com/embed/3ue7ah-Y18E?rel=0&modestbranding=1&playsinline=1&autoplay=1';
     f.title = "The Road to the World's First NBBL Dunk Contest (YouTube video player)";
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
@@ -212,7 +212,7 @@ try { if (sessionStorage.getItem('nbbl_fan_joined') === '1') document.getElement
     f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
     box.innerHTML = '';
     box.appendChild(f);
-    try { if (window.gtag) window.gtag('event', 'hero_video_play', { video_id: 'EhojXyP1UXk' }); } catch (_) {}
+    try { if (window.gtag) window.gtag('event', 'hero_video_play', { video_id: '3ue7ah-Y18E' }); } catch (_) {}
   }
   document.getElementById('hero-play').addEventListener('click', play);
   document.getElementById('hero-watch').addEventListener('click', function () {
