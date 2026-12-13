@@ -84,12 +84,8 @@ h1{font-family:"Barlow Condensed","Oswald","Arial Narrow",Impact,sans-serif}
 <div style="border-top: 2px solid #f6ee16; padding-top: 14px; display: flex; flex-direction: column; gap: 4px"><div style="font-weight: 700">Add a teen fan</div><div style="font-size: 14px; color: #b7bcc6">One authorized user aged 13–17</div></div>
 </section>
 
-<section style="background: #11131a; border: 1px solid rgba(255,255,255,0.14); border-radius: 2px; padding: 24px 28px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
-<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 28px; text-transform: uppercase">Lifetime Founder · 35 seats · $3,500</div>
-<div style="font-size: 15px; line-height: 1.5; color: #b7bcc6">Unlimited eligible NBBL Series pay-per-view and exclusive content, 40% off eligible merchandise, and permanent founder recognition.</div>
-</div>
-<a href="https://nobackboard.com/founding#lifetime" style="min-height: 48px; padding: 0 22px; border: 1px solid #f6ee16; color: #f6ee16; font-weight: 700; font-size: 15px; text-decoration: none; border-radius: 2px; display: inline-flex; align-items: center">See Lifetime</a>
+<section id="road" aria-label="Road to the World's First NBBL Dunk Contest">
+<iframe id="road-frame" src="https://members.nobackboard.com/road/embed" title="Road to the World's First NBBL Dunk Contest" loading="lazy" style="display: block; width: 100%; height: 760px; border: 0; background: #07080c"></iframe>
 </section>
 
 <section style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding-top: 8px">
@@ -110,6 +106,22 @@ h1{font-family:"Barlow Condensed","Oswald","Arial Narrow",Impact,sans-serif}
 
 <script>
 try { if (sessionStorage.getItem('nbbl_fan_joined') === '1') document.getElementById('joined-banner').hidden = false; } catch (_) {}
+</script>
+<script>
+// The Road comes from members.nobackboard.com/road/embed (same live count and stop details as the members site).
+// It reports its height so the frame fits, and when a stop's pop-up opens we scroll the frame's middle into view.
+(function () {
+  var frame = document.getElementById('road-frame');
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://members.nobackboard.com' || !e.data || e.data.type !== 'nbbl-road') return;
+    if (typeof e.data.height === 'number' && e.data.height > 0) frame.style.height = Math.min(Math.max(e.data.height, 300), 4000) + 'px';
+    if (e.data.modal === 'open') {
+      var r = frame.getBoundingClientRect();
+      var mid = window.scrollY + r.top + r.height / 2 - window.innerHeight / 2;
+      window.scrollTo({ top: Math.max(0, mid), behavior: 'smooth' });
+    }
+  });
+})();
 </script>
 <script src="/ga-config.js"></script>
 <script defer src="/ga-analytics.js"></script>
