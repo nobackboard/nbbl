@@ -197,6 +197,29 @@ h1{font-family:"Barlow Condensed","Oswald","Arial Narrow",Impact,sans-serif}
 try { if (sessionStorage.getItem('nbbl_fan_joined') === '1') document.getElementById('joined-banner').hidden = false; } catch (_) {}
 </script>
 <script>
+// Tracking tags (utm_*, ad click IDs, referral code) that arrived with this page, usually passed on from
+// /fan, are added to every link to the Founding checkout and to the embedded Road (whose buttons also go
+// to the checkout), so the checkout can record where a sale came from.
+(function () {
+  var TAGS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'ref'];
+  var here = new URLSearchParams(location.search), tags = new URLSearchParams();
+  TAGS.forEach(function (k) { var v = here.get(k); if (v) tags.set(k, v); });
+  if (!tags.toString()) return;
+  function addTags(href) {
+    var u = new URL(href, location.href);
+    tags.forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+    return u.toString();
+  }
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var u = new URL(a.getAttribute('href'), location.href);
+    var p = u.pathname.replace(/\/+$/, '');
+    if (u.hostname === 'nobackboard.com' && p === '/founding') a.href = addTags(a.href);
+  });
+  var road = document.getElementById('road-frame');
+  if (road) road.src = addTags(road.getAttribute('src'));
+})();
+</script>
+<script>
 // Hero video: the Founding Membership promo with the NBBL Tonya host (YouTube XHX6pP0lFAU, vertical 9:16), loaded only on play.
 (function () {
   var box = document.getElementById('hero-video');
