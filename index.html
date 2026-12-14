@@ -280,6 +280,27 @@
         .mh-btn.ghost { border: 1px solid rgba(255,255,255,.35); color: #fff; background: rgba(0,0,0,.3); backdrop-filter: blur(8px); }
         .mh-btn.ghost:hover { border-color: #E70910; }
         .mh-btn.sm { padding: .55rem 1.1rem; font-size: .75rem; white-space: nowrap; }
+        /* Email box + Watch free (same as the members.nobackboard.com hero) */
+        .mh-form { order: 2; margin-top: 2rem; max-width: 36rem; }
+        .mh-field { width: 100%; border-radius: .75rem; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); padding: .75rem 1rem; font-size: 1rem; color: #f4f4f5; }
+        .mh-field::placeholder { color: #9ca3af; }
+        .mh-field:focus { outline: none; border-color: #E70910; }
+        .mh-form-msg { margin-top: .5rem; border-left: 4px solid #E70910; background: rgba(231,9,16,.1); padding: .5rem .75rem; font-size: .875rem; color: #e5e7eb; }
+        .mh-form-msg:empty { display: none; }
+        .mh-form .mh-ctas { margin-top: 0; padding-top: 1rem; }
+        button.mh-btn { border: 0; cursor: pointer; font-family: inherit; }
+        /* Sign-up pop-up (the NBBL MEMBERS sign-up, same as nobackboard.com/fan) */
+        dialog.mh-signup { width: calc(100% - 2rem); max-width: 460px; max-height: calc(100svh - 2rem); padding: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; background: #0b0b0b; color: #f4f5f7; overflow: hidden; }
+        dialog.mh-signup::backdrop { background: rgba(0,0,0,.75); backdrop-filter: blur(4px); }
+        .mh-sheet { position: relative; display: flex; flex-direction: column; max-height: calc(100svh - 2rem); }
+        .mh-sheet-scroll { overflow-y: auto; }
+        .mh-sheet iframe { display: block; width: 100%; height: 560px; border: 0; background: #0b0b0b; }
+        .mh-close { position: absolute; top: 10px; right: 10px; z-index: 2; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.08); color: #f4f5f7; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .mh-close:hover { background: rgba(255,255,255,.18); }
+        .mh-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #b7bcc6; font-size: 14px; pointer-events: none; }
+        .mh-gotit { display: none; border-top: 1px solid rgba(255,255,255,.14); padding: 16px 24px; background: #11131a; }
+        .mh-gotit.show { display: block; }
+        .mh-gotit button { width: 100%; }
         .mh-signin { order: 2; margin-top: 1.25rem; font-size: .875rem; color: #e5e7eb; }
         .mh-signin a { font-weight: 700; color: #fff; text-decoration: underline; text-decoration-color: #E70910; text-underline-offset: 4px; }
         .mh-clip { order: 1; margin-top: 2rem; }
@@ -287,7 +308,7 @@
         @media (min-width: 1024px) {
             .mh.has-clip .mh-inner { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); align-items: center; gap: 3rem; }
             .mh-copy { display: block; }
-            .mh-sub, .mh-ctas, .mh-signin, .mh-clip { order: 0; }
+            .mh-sub, .mh-ctas, .mh-form, .mh-signin, .mh-clip { order: 0; }
             .mh-clip { margin-top: 0; }
         }
         .mh-frame { position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; border-radius: 1rem; border: 1px solid rgba(255,255,255,.15); background: #000; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
@@ -372,10 +393,16 @@
                     <span class="l2">Watch it here.</span>
                 </h2>
                 <p class="mh-sub">Highlights, full sessions from the Gilbert PlayCenter, and the story of the league as it happens.</p>
-                <div class="mh-ctas">
-                    <a href="https://members.nobackboard.com/signin" class="mh-btn red" data-portal-placement="home_hero_watch_free">Watch free</a>
-                    <a href="https://nobackboard.com/founding" class="mh-btn ghost">Become a founding member</a>
-                </div>
+                <!-- Same as the members.nobackboard.com hero: Watch free submits the email and opens the NBBL MEMBERS sign-up in a pop-up -->
+                <form id="mh-form" class="mh-form" novalidate>
+                    <label for="mh-email" class="sr-only">Email</label>
+                    <input id="mh-email" class="mh-field" name="email" type="email" enterkeyhint="go" autocomplete="email" required placeholder="Enter your email to sign up or sign in">
+                    <p id="mh-form-msg" class="mh-form-msg" role="alert"></p>
+                    <div class="mh-ctas">
+                        <button type="submit" class="mh-btn red" data-portal-placement="home_hero_watch_free">Watch free</button>
+                        <a href="https://nobackboard.com/founding" class="mh-btn ghost">Become a founding member</a>
+                    </div>
+                </form>
                 <p class="mh-signin">Already a founding member? <a href="https://members.nobackboard.com/signin" data-portal-placement="home_hero_signin">Sign in with the email you joined with.</a></p>
             </div>
             <figure id="mh-clip" class="mh-clip" hidden>
@@ -1010,5 +1037,94 @@
     </script>
     <script src="/ga-config.js"></script>
     <script defer src="/ga-analytics.js"></script>
+<dialog class="mh-signup" id="mh-signup" aria-label="Create your free fan account">
+<div class="mh-sheet">
+<button type="button" class="mh-close" id="mh-signup-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<div class="mh-sheet-scroll"><div style="position:relative"><div class="mh-loading" id="mh-signup-loading">Loading sign-up…</div><iframe id="mh-signup-frame" title="Create your free fan account on NBBL MEMBERS"></iframe></div></div>
+<div class="mh-gotit" id="mh-gotit"><button type="button" class="mh-btn red" id="mh-gotit-btn">Got it</button></div>
+</div>
+</dialog>
+<script>
+(function () {
+  // The hero's email box works like the one on members.nobackboard.com: Watch free opens the NBBL MEMBERS
+  // sign-up (members.nobackboard.com/signup/embed) in a pop-up. New emails go on to the register step
+  // (name, date of birth, consent); existing accounts are emailed a sign-in link. A brand-new fan sees
+  // "Check your email" for 5 seconds, then goes to /gotofounder (Got it goes there right away).
+  var MEMBERS = 'https://members.nobackboard.com';
+  var form = document.getElementById('mh-form');
+  var input = document.getElementById('mh-email');
+  var msg = document.getElementById('mh-form-msg');
+  var dialog = document.getElementById('mh-signup');
+  var frame = document.getElementById('mh-signup-frame');
+  var loading = document.getElementById('mh-signup-loading');
+  var gotIt = document.getElementById('mh-gotit');
+  var founderUrl = null; // set when the sign-up just created a new fan account
+  var started = false;
+
+  function track(name, params) { try { if (window.trackEvent) window.trackEvent(name, params || {}); } catch (_) {} }
+  function isNbbl(u) { return u && (u.origin === location.origin || /^https:\/\/(www\.)?nobackboard\.com$/.test(u.origin)); }
+  function go(url) { try { sessionStorage.setItem('nbbl_fan_joined', '1'); } catch (_) {} location.href = url; }
+
+  input.addEventListener('focus', function () {
+    if (started) return;
+    started = true;
+    track('signup_start', { method: 'magic_link', form_page: location.pathname, site: 'nobackboard.com' });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.textContent = '';
+    var email = (input.value || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      msg.textContent = 'Enter a valid email address.';
+      input.focus();
+      return;
+    }
+    founderUrl = null;
+    gotIt.classList.remove('show');
+    loading.style.display = '';
+    frame.style.height = '560px';
+    frame.src = MEMBERS + '/signup/embed?email=' + encodeURIComponent(email);
+    if (typeof dialog.showModal === 'function') {
+      dialog.showModal();
+      document.documentElement.style.overflow = 'hidden';
+    } else {
+      location.href = frame.src; // very old browsers without <dialog>: open the sign-up page itself
+    }
+  });
+
+  frame.addEventListener('load', function () { loading.style.display = 'none'; });
+
+  window.addEventListener('message', function (e) {
+    if (e.origin !== MEMBERS || !e.data || e.data.type !== 'nbbl-signup') return;
+    if (typeof e.data.height === 'number' && e.data.height > 0) {
+      frame.style.height = Math.min(Math.max(e.data.height, 200), 2000) + 'px';
+    }
+    if (e.data.step === 'sent') {
+      // A sign-in link was emailed. newFan: this sign-up just created a new fan account.
+      if (e.data.newFan) founderUrl = '/gotofounder';
+      gotIt.classList.add('show');
+    }
+    if (e.data.step === 'redirect') {
+      // Brand-new fan, after 5 seconds of "Check your email": go to the founding page (NBBL pages only).
+      var to;
+      try { to = new URL(e.data.url, location.href); } catch (_) { to = null; }
+      if (isNbbl(to)) go(to.href);
+    }
+  });
+
+  document.getElementById('mh-gotit-btn').addEventListener('click', function () {
+    if (founderUrl) go(founderUrl); else dialog.close();
+  });
+  document.getElementById('mh-signup-close').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', function () {
+    document.documentElement.style.overflow = '';
+    // A brand-new fan who closes the pop-up still goes to the founding page, as on members.nobackboard.com.
+    if (founderUrl) { go(founderUrl); return; }
+    frame.src = 'about:blank';
+  });
+})();
+</script>
 </body>
 </html>
