@@ -156,6 +156,18 @@ footer .wrap{max-width:1200px;padding:20px 24px;font-size:12px;color:#b7bcc6;dis
     if (typeof e.data.height === 'number' && e.data.height > 0) {
       frame.style.height = Math.min(Math.max(e.data.height, 200), 2000) + 'px';
     }
+    if (e.data.step === 'redirect') {
+      // Brand-new fan account: the members app asks this page to go to the founding page right away.
+      // Only NBBL pages are followed.
+      var to;
+      try { to = new URL(e.data.url, location.href); } catch (_) { to = null; }
+      if (to && (to.origin === location.origin || /^https:\/\/(www\.)?nobackboard\.com$/.test(to.origin))) {
+        signedUp = true;
+        try { sessionStorage.setItem('nbbl_fan_joined', '1'); } catch (_) {}
+        location.href = to.href;
+      }
+      return;
+    }
     if (e.data.step === 'sent') {
       // Account created (or already existed) and a sign-in link was emailed.
       signedUp = true;
