@@ -213,8 +213,6 @@
         .academy-bar .ab-long { display: none; }
         @media (max-width: 767px) { .academy-bar { font-size: .72rem; gap: .45rem; padding: .45rem .75rem; } }
         @media (min-width: 768px) { .academy-bar .ab-long { display: inline; } .academy-bar .ab-short { display: none; } }
-        body #top { padding-top: calc(7rem + 40px); }
-        @media (min-width: 768px) { body #top { padding-top: calc(8rem + 40px); } }
         .scroll-mt-24 { scroll-margin-top: calc(6rem + 40px) !important; }
         /* ---- Members Portal funnel ---- */
         /* Desktop nav link only where the bar has room; below 1440px it lives in the hamburger panel */
@@ -259,8 +257,9 @@
         .mh-shade { position: absolute; inset: 0; z-index: -1; }
         .mh-shade.v { background: linear-gradient(0deg, #050505 0%, rgba(5,5,5,0.25) 45%, rgba(5,5,5,0.6) 100%); }
         .mh-shade.h { background: linear-gradient(90deg, rgba(5,5,5,0.85) 0%, rgba(5,5,5,0.35) 45%, transparent 70%); }
-        .mh-inner { width: 100%; max-width: 72rem; margin: 0 auto; padding: 9rem 1rem 4rem; display: flex; flex-direction: column; }
-        @media (min-width: 768px) { .mh-inner { padding-top: 8rem; } }
+        /* Same top space as members.nobackboard.com (pt-28 / md:pt-24), plus 40px for the yellow promo bar under the nav */
+        .mh-inner { width: 100%; max-width: 72rem; margin: 0 auto; padding: calc(7rem + 40px) 1rem 4rem; display: flex; flex-direction: column; }
+        @media (min-width: 768px) { .mh-inner { padding-top: calc(6rem + 40px); } }
         .mh-copy { display: contents; }
         .mh-eyebrow { font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #E70910; }
         .mh-title { container-type: inline-size; margin-top: 1rem; max-width: 48rem; line-height: .95; white-space: nowrap; color: #FFE500; font-weight: 700; filter: drop-shadow(0 2px 18px rgba(0,0,0,.85)); }
