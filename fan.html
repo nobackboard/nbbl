@@ -125,6 +125,18 @@ footer .wrap{max-width:1200px;padding:20px 24px;font-size:12px;color:#b7bcc6;dis
   var nextBar = document.getElementById('signup-next');
   var signedUp = false;
 
+  // Tracking tags (utm_*, ad click IDs, referral code) from this page's address are passed on to
+  // /gotofounder, which passes them to the Founding checkout, so a sale can be traced to its source.
+  var TAGS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'ref'];
+  function withTags(path) {
+    var here = new URLSearchParams(location.search), out = new URLSearchParams();
+    TAGS.forEach(function (k) { var v = here.get(k); if (v) out.set(k, v); });
+    var q = out.toString();
+    return q ? path + '?' + q : path;
+  }
+  var GOTO = withTags('/gotofounder');
+  nextBar.querySelector('a').href = GOTO;
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     msg.textContent = '';
@@ -180,7 +192,7 @@ footer .wrap{max-width:1200px;padding:20px 24px;font-size:12px;color:#b7bcc6;dis
   dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
   dialog.addEventListener('close', function () {
     document.documentElement.style.overflow = '';
-    if (signedUp) location.href = '/gotofounder';
+    if (signedUp) location.href = GOTO;
   });
 })();
 </script>
