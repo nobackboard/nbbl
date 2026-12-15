@@ -157,6 +157,13 @@ footer .wrap{max-width:1200px;padding:20px 24px;font-size:12px;color:#b7bcc6;dis
     return q ? path + '?' + q : path;
   }
   var GOTO = withTags('/gotofounder');
+  // '&key=value…' for the given tags found in this page's address ('' if none).
+  function tagQuery(keys) {
+    var here = new URLSearchParams(location.search), out = new URLSearchParams();
+    keys.forEach(function (k) { var v = here.get(k); if (v) out.set(k, v); });
+    var q = out.toString();
+    return q ? '&' + q : '';
+  }
   nextBar.querySelector('a').href = GOTO;
 
   form.addEventListener('submit', function (e) {
@@ -172,7 +179,8 @@ footer .wrap{max-width:1200px;padding:20px 24px;font-size:12px;color:#b7bcc6;dis
     nextBar.classList.remove('show');
     loading.style.display = '';
     frame.style.height = '560px';
-    frame.src = MEMBERS + '/signup/embed?email=' + encodeURIComponent(email);
+    // UTM tags go to the sign-up too, which saves them on a new fan's HubSpot contact.
+    frame.src = MEMBERS + '/signup/embed?email=' + encodeURIComponent(email) + tagQuery(['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']);
     try { if (window.gtag) window.gtag('event', 'sign_up_start', { method: 'fan_page' }); } catch (_) {}
     if (typeof dialog.showModal === 'function') {
       dialog.showModal();
@@ -198,6 +206,9 @@ footer .wrap{max-width:1200px;padding:20px 24px;font-size:12px;color:#b7bcc6;dis
       if (to && (to.origin === location.origin || /^https:\/\/(www\.)?nobackboard\.com$/.test(to.origin))) {
         signedUp = true;
         try { sessionStorage.setItem('nbbl_fan_joined', '1'); } catch (_) {}
+        // Keep this page's tracking tags on the way (the members app sends a fixed address).
+        var here = new URLSearchParams(location.search);
+        TAGS.forEach(function (k) { var v = here.get(k); if (v && !to.searchParams.has(k)) to.searchParams.set(k, v); });
         location.href = to.href;
       }
       return;
