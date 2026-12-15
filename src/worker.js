@@ -361,6 +361,49 @@ async function handleAzMagicSurvey(request, env) {
   }
 }
 
+// ---- Videos with Range support (/fan-assets/founding-video/*, see wrangler.jsonc run_worker_first) ----
+// The static asset server always answers with the whole file, but Safari and iPhones only play video
+// that answers byte-range requests with 206 Partial Content. Serves one range (bytes=a-b, a-, or -n).
+async function serveRanged(request, env, url) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
+  const asset = await env.ASSETS.fetch(new Request(url.toString(), { method: 'GET' }));
+  if (!asset.ok) return asset;
+  const type = asset.headers.get('Content-Type') || 'application/octet-stream';
+  const base = {
+    'Content-Type': type,
+    'Accept-Ranges': 'bytes',
+    'Cache-Control': 'public, max-age=86400',
+    'Strict-Transport-Security': 'max-age=63072000',
+  };
+  const etag = asset.headers.get('ETag');
+  if (etag) base.ETag = etag;
+  const range = request.headers.get('Range');
+  const m = range && /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  if (!m || (m[1] === '' && m[2] === '')) {
+    if (request.method === 'HEAD') {
+      const len = asset.headers.get('Content-Length');
+      return new Response(null, { status: 200, headers: len ? { ...base, 'Content-Length': len } : base });
+    }
+    return new Response(asset.body, { status: 200, headers: { ...base, ...(asset.headers.get('Content-Length') ? { 'Content-Length': asset.headers.get('Content-Length') } : {}) } });
+  }
+  const buf = await asset.arrayBuffer();
+  const size = buf.byteLength;
+  let start, end;
+  if (m[1] === '') {
+    const n = Number(m[2]);
+    start = Math.max(0, size - n);
+    end = size - 1;
+  } else {
+    start = Number(m[1]);
+    end = m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1);
+  }
+  if (!(start <= end) || start >= size) {
+    return new Response(null, { status: 416, headers: { ...base, 'Content-Range': `bytes */${size}` } });
+  }
+  const headers = { ...base, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': String(end - start + 1) };
+  return new Response(request.method === 'HEAD' ? null : buf.slice(start, end + 1), { status: 206, headers });
+}
+
 // Serves a static .html asset at a clean path with the site's page headers.
 async function servePage(env, url, request, file) {
   const r = await env.ASSETS.fetch(new Request(new URL(file, url), request));
@@ -436,6 +479,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/contact') return handleContact(request, env);
+    if (url.pathname.startsWith('/fan-assets/founding-video/') && url.pathname.endsWith('.mp4')) return serveRanged(request, env, url);
     if (url.pathname === '/api/youtube-shorts') return handleYouTubeShorts(request, ctx);
     if (url.pathname === '/api/azmagic-survey') return handleAzMagicSurvey(request, env);
     // Free fan sign-up page (opens the NBBL MEMBERS sign-up in a pop-up), then the Founding Member benefits page
