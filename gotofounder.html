@@ -63,11 +63,11 @@ h1{font-family:"Barlow Condensed","Oswald","Arial Narrow",Impact,sans-serif}
 </div>
 <div style="flex: 0 1 340px; min-width: 0; margin: 0 auto">
 <div id="hero-video" style="position: relative; width: 100%; max-width: 340px; margin: 0 auto; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #000; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 20px 60px rgba(0,0,0,0.6)">
-<button type="button" id="hero-play" aria-label="Play The Road to the World's First NBBL Dunk Contest" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: #000; cursor: pointer">
+<button type="button" id="hero-play" aria-label="Play the Founding Membership video (3 minutes)" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: #000; cursor: pointer">
 <img src="/fan-assets/founding-video/poster.webp" alt="" width="720" height="1280" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
 <span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 20px; display: flex; align-items: center; gap: 14px; background: rgba(7,8,12,0.85); text-align: left">
 <span style="width: 56px; height: 56px; border-radius: 50%; background: #f21d2f; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M6 3l13 8-13 8z" fill="#ffffff"></path></svg></span>
-<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800; font-size: 15px; color: #ffffff">The Road to the Dunk Contest</span><span style="font-size: 13px; color: #b7bcc6">Watch before you join</span></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800; font-size: 15px; color: #ffffff">Introducing the Founding Membership</span><span style="font-size: 13px; color: #b7bcc6">3 min · Watch before you join</span></span>
 </span>
 </button>
 </div>
@@ -220,21 +220,26 @@ try { if (sessionStorage.getItem('nbbl_fan_joined') === '1') document.getElement
 })();
 </script>
 <script>
-// Hero video: the Founding Membership promo with the NBBL Tonya host (YouTube XHX6pP0lFAU, vertical 9:16), loaded only on play.
+// Hero video: the Founding Membership video (split-screen cut v5, 3:09, 720x1280), served from this site
+// and loaded only when played.
 (function () {
   var box = document.getElementById('hero-video');
   function play() {
-    if (box.querySelector('iframe')) return;
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/XHX6pP0lFAU?rel=0&modestbranding=1&playsinline=1&autoplay=1';
-    f.title = "The Road to the World's First NBBL Dunk Contest (YouTube video player)";
-    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    f.allowFullscreen = true;
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
-    f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+    if (box.querySelector('video')) return;
+    var v = document.createElement('video');
+    v.src = '/fan-assets/founding-video/founding-membership.mp4';
+    v.poster = '/fan-assets/founding-video/poster.webp';
+    v.controls = true;
+    v.autoplay = true;
+    v.playsInline = true;
+    v.preload = 'auto';
+    v.setAttribute('aria-label', 'Founding Membership video');
+    v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000';
     box.innerHTML = '';
-    box.appendChild(f);
-    try { if (window.gtag) window.gtag('event', 'hero_video_play', { video_id: 'XHX6pP0lFAU' }); } catch (_) {}
+    box.appendChild(v);
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+    try { if (window.gtag) window.gtag('event', 'hero_video_play', { video_id: 'founding-membership-v5' }); } catch (_) {}
   }
   document.getElementById('hero-play').addEventListener('click', play);
   document.getElementById('hero-watch').addEventListener('click', function () {

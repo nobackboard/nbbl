@@ -16,7 +16,9 @@
     "html_handling": "none",
     "not_found_handling": "none",
     // /llms.txt goes through src/worker.js so it gets text/plain + a 1-hour Cache-Control.
-    "run_worker_first": ["/llms.txt"]
+    // /fan-assets/founding-video/* goes through it so videos answer Range requests (206), which
+    // Safari and iPhones need to play them; the asset server alone always sends the whole file.
+    "run_worker_first": ["/llms.txt", "/fan-assets/founding-video/*"]
   },
   // Survey responses are saved in the back office database (nbbl-backoffice Worker, same Cloudflare account) over this
   // service binding, which skips Cloudflare Access. Secret: npx wrangler secret put BACKOFFICE_SURVEY_TOKEN
