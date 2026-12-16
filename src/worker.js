@@ -190,6 +190,109 @@ async function handleContact(request, env) {
   }
 }
 
+// ---- /api/360-notify: 360 Edition "Notify me" sign-ups (nobackboard.com/360) ----
+// Adds the visitor to NBBL HubSpot through the public Forms endpoint (no token), on the page
+// "nobackboard.com/360" so the sign-ups can be listed by form-submission page in HubSpot.
+// HUBSPOT_360_FORM_GUID (optional var) points at a dedicated form; otherwise the site's collected form is used.
+// With HUBSPOT_PRIVATE_APP_TOKEN set, a Note with the piece they want and any UTM tags is added to the contact.
+const NOTIFY_360_PAGE_NAME = 'NBBL | 360 Edition — Notify Me';
+const NOTIFY_360_INTERESTS = ['UHoop Set', 'Jersey', 'Hoodie', 'Tee'];
+
+async function handle360Notify(request, env) {
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+  if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+  let body;
+  try {
+    body = JSON.parse((await request.text()) || '{}');
+  } catch {
+    return json({ error: 'Invalid request.' }, 400);
+  }
+  if (!body || typeof body !== 'object') body = {};
+  if (String(body._gotcha || '').trim()) return json({ ok: true });
+
+  const email = String(body.email || '').trim().slice(0, 254);
+  const firstname = String(body.firstname || '').trim().slice(0, 100);
+  const interest = NOTIFY_360_INTERESTS.includes(body.interest) ? body.interest : '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json({ error: 'Please enter a valid email address.' }, 400);
+  if (body.consent !== true) return json({ error: 'Please check the box so we can email you about the drop.' }, 400);
+
+  let pageUri = 'https://nobackboard.com/360';
+  try {
+    const p = new URL(String(body.page || ''));
+    if (p.hostname === 'nobackboard.com' || p.hostname.endsWith('.nobackboard.com')) pageUri = p.toString();
+  } catch {}
+  const utm = {};
+  try {
+    for (const [k, v] of new URL(pageUri).searchParams) if (k.startsWith('utm_')) utm[k] = String(v).slice(0, 200);
+  } catch {}
+
+  const portalId = env.HUBSPOT_PORTAL_ID || HUBSPOT_DEFAULT_PORTAL_ID;
+  const formGuid = env.HUBSPOT_360_FORM_GUID || env.HUBSPOT_FORM_GUID || HUBSPOT_DEFAULT_FORM_GUID;
+  const context = { pageUri, pageName: NOTIFY_360_PAGE_NAME };
+  const hutk = getCookie(request, 'hubspotutk');
+  if (hutk) context.hutk = hutk;
+  const ip = request.headers.get('cf-connecting-ip');
+  if (ip) context.ipAddress = ip;
+  const fields = [...(firstname ? [{ name: 'firstname', value: firstname }] : []), { name: 'email', value: email }];
+
+  try {
+    const res = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formGuid}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields, context }),
+    });
+    if (!res.ok) {
+      const b = await res.json().catch(() => ({}));
+      console.error('[360-notify] HubSpot Forms API response:', res.status, JSON.stringify(b).slice(0, 500));
+      const bad = JSON.stringify(b).includes('INVALID_EMAIL');
+      return json({ error: bad ? "That email didn't go through. Please double-check it." : 'Something went wrong. Please try again in a moment.' }, bad ? 400 : 502);
+    }
+  } catch (err) {
+    console.error('[360-notify] HubSpot error:', err && err.message ? err.message : err);
+    return json({ error: 'Something went wrong. Please try again in a moment.' }, 502);
+  }
+
+  let hubspotNote = 'skipped';
+  const token = env.HUBSPOT_PRIVATE_APP_TOKEN;
+  if (token) {
+    const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
+    try {
+      // Upsert by email (sets only email) so a brand-new contact exists right away for the note.
+      const search = await fetch('https://api.hubapi.com/crm/v3/objects/contacts/batch/upsert', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ inputs: [{ idProperty: 'email', id: email, properties: { email } }] }),
+      });
+      const sb = await search.json().catch(() => ({}));
+      const contactId = sb && sb.results && sb.results[0] && sb.results[0].id;
+      if (contactId) {
+        const utmLines = Object.entries(utm).map(([k, v]) => `${escapeHtml(k)}: ${escapeHtml(v)}`).join('<br>');
+        const noteBody =
+          '<p><strong>360 Edition notify-me sign-up (nobackboard.com/360)</strong></p>' +
+          `<p>Interested in: ${escapeHtml(interest || 'not given')}<br>Email consent: yes</p>` +
+          (utmLines ? `<p>${utmLines}</p>` : '');
+        const nr = await fetch('https://api.hubapi.com/crm/v3/objects/notes', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            properties: { hs_timestamp: new Date().toISOString(), hs_note_body: noteBody },
+            associations: [{ to: { id: contactId }, types: [{ associationCategory: 'HUBSPOT_DEFINED', associationTypeId: 202 }] }],
+          }),
+        });
+        hubspotNote = nr.ok ? 'ok' : 'failed';
+        if (!nr.ok) console.error('[360-notify] HubSpot note failed:', nr.status, (await nr.text()).slice(0, 300));
+      } else {
+        hubspotNote = 'failed';
+        console.error('[360-notify] HubSpot contact upsert failed:', search.status, JSON.stringify(sb).slice(0, 300));
+      }
+    } catch (err) {
+      hubspotNote = 'failed';
+      console.error('[360-notify] HubSpot note error:', err && err.message ? err.message : err);
+    }
+  }
+  return json({ ok: true, hubspotNote });
+}
+
 // ---- /api/azmagic-survey: AZ Magic family survey (nobackboard.com/azmagic) ----
 // Emails the answers to the team, adds the family to HubSpot through the public form,
 // and (with HUBSPOT_PRIVATE_APP_TOKEN) attaches the full answers as a Note on the contact.
@@ -482,6 +585,9 @@ export default {
     if (url.pathname.startsWith('/fan-assets/founding-video/') && url.pathname.endsWith('.mp4')) return serveRanged(request, env, url);
     if (url.pathname === '/api/youtube-shorts') return handleYouTubeShorts(request, ctx);
     if (url.pathname === '/api/azmagic-survey') return handleAzMagicSurvey(request, env);
+    if (url.pathname === '/api/360-notify') return handle360Notify(request, env);
+    // 360 Edition limited-edition apparel: "Notify me" page
+    if (url.pathname === '/360' || url.pathname === '/360/') return servePage(env, url, request, '/360.html');
     // Free fan sign-up page (opens the NBBL MEMBERS sign-up in a pop-up), then the Founding Member benefits page
     if (url.pathname === '/fan' || url.pathname === '/fan/') return servePage(env, url, request, '/fan.html');
     if (url.pathname === '/gotofounder' || url.pathname === '/gotofounder/') return servePage(env, url, request, '/gotofounder.html');
