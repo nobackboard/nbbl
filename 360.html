@@ -107,7 +107,9 @@ h2.display{font-size:clamp(40px,5vw,64px);margin-bottom:18px}
 .pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
 .piece{background:var(--ink);border:1px solid var(--line);border-radius:16px;padding:26px}
 .piece .num{font-family:Anton,sans-serif;font-size:44px;color:var(--yellow);line-height:1}
-.piece h3{font-size:20px;margin:10px 0 8px}
+.piece h3{font-size:20px;margin:10px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.piece h3 .pr{font-family:Anton,sans-serif;font-weight:400;font-size:30px;color:var(--yellow);line-height:1}
+.ship-note{font-size:13px;color:var(--muted);margin-top:14px}
 .piece p{color:var(--muted);font-size:15px}
 
 .set{margin-top:22px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:linear-gradient(110deg,#1d1414,#1a1710);border:1px solid #3a2e1f;border-radius:18px;padding:28px 32px}
@@ -253,10 +255,11 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:#7d7d86;font-size:1
       <p class="caption"><b>Concept mockup.</b> Not a finished design or a photo of a produced garment. Sample photos will be shared once they arrive.</p>
 
       <div class="pieces">
-        <div class="piece"><div class="num">01</div><h3>The Jersey</h3><p>All-over-print fan jersey with NBBL on the chest and a 360 Edition back. The UHoop look, built for the court.</p></div>
-        <div class="piece"><div class="num">02</div><h3>The Hoodie</h3><p>All-over-print pullover with brushed fleece inside, a big NBBL front and the hoop graphic across the back.</p></div>
-        <div class="piece"><div class="num">03</div><h3>The Tee</h3><p>Small NBBL logo up front, “360 Edition / 360 Degrees of Game” and the hoop on the back. Easy everyday entry.</p></div>
+        <div class="piece"><div class="num">01</div><h3>The Jersey <span class="pr">$65</span></h3><p>All-over-print fan jersey with NBBL on the chest and a 360 Edition back. The UHoop look, built for the court.</p></div>
+        <div class="piece"><div class="num">02</div><h3>The Hoodie <span class="pr">$85</span></h3><p>All-over-print pullover with brushed fleece inside, a big NBBL front and the hoop graphic across the back.</p></div>
+        <div class="piece"><div class="num">03</div><h3>The Tee <span class="pr">$42</span></h3><p>Small NBBL logo up front, “360 Edition / 360 Degrees of Game” and the hoop on the back. Easy everyday entry.</p></div>
       </div>
+      <p class="ship-note">Single pieces ship for an added US shipping charge. Early Bird jerseys are $55 for the first 25 people on the list.</p>
 
       <div class="set">
         <div class="price">$149</div>
