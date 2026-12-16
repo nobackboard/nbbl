@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
-/* KICKSTARTER_URL: paste the Kickstarter pre-launch link once Kickstarter approves the project.
-   After that, the thank-you message sends each new sign-up to it. */
+/* KICKSTARTER_URL: the Kickstarter pre-launch link, once Kickstarter approves the project.
+   (After a sign-up the page shows the thank-you for 10 seconds, then opens the free fan account sign-up in a pop-up.) */
 window.NBBL_360 = { KICKSTARTER_URL: "" };
 </script>
 <style>
@@ -150,6 +150,19 @@ details p{color:#c3c3ca;margin-top:12px}
 .final p{color:#c9c9cf;margin-bottom:28px;font-size:18px}
 .final .nav-cta{font-size:17px;padding:16px 30px}
 
+dialog.signup{margin:auto;width:calc(100% - 2rem);max-width:460px;max-height:calc(100svh - 2rem);padding:0;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:#0b0b0b;color:#f4f5f7;overflow:hidden}
+dialog.signup::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(4px)}
+.sheet{position:relative;display:flex;flex-direction:column;max-height:calc(100svh - 2rem)}
+.sheet-scroll{overflow-y:auto}
+.sheet iframe{display:block;width:100%;height:560px;border:0;background:#0b0b0b}
+.close{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#f4f5f7;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.close:hover{background:rgba(255,255,255,.18)}
+.loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#b7bcc6;font-size:14px;pointer-events:none}
+.next{display:none;border-top:1px solid rgba(255,255,255,.14);padding:16px 24px;background:#11131a}
+.next.show{display:block}
+.next a{display:flex;align-items:center;justify-content:center;min-height:52px;background:#d7261e;color:#fff;font-weight:800;font-size:16px;letter-spacing:.04em;text-decoration:none;border-radius:8px}
+.next a:hover{background:#b91f18}
+button.btn-ks{border:0;cursor:pointer;font:inherit}
 footer{border-top:1px solid var(--line);padding:32px 0;color:#7d7d86;font-size:13px}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
@@ -332,6 +345,14 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:#7d7d86;font-size:1
   </div>
 </main>
 
+<dialog class="signup" id="signup-dialog" aria-label="Create your free fan account">
+<div class="sheet">
+<button type="button" class="close" id="signup-close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<div class="sheet-scroll"><div style="position:relative"><div class="loading" id="signup-loading">Loading sign-up…</div><iframe id="signup-frame" title="Create your free fan account on NBBL MEMBERS"></iframe></div></div>
+<div class="next" id="signup-next"><a href="/gotofounder">NEXT: FOUNDING MEMBER BENEFITS &rarr;</a></div>
+</div>
+</dialog>
+
 <footer>
   <div class="wrap foot">
     <span>© 2026 No Backboard Basketball League LLC · Gilbert, Arizona</span>
@@ -367,22 +388,99 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:#7d7d86;font-size:1
   }
   function emailOk(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
 
-  function showSuccess(){
+  /* ---------- after sign-up: 10-second thank-you, then the free fan account sign-up in a pop-up ----------
+     Same NBBL MEMBERS sign-up as nobackboard.com/fan (members.nobackboard.com/signup/embed). */
+  var MEMBERS = "https://members.nobackboard.com";
+  var WAIT = 10;
+  var TAGS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid", "ref"];
+  function withTags(path){
+    var here = new URLSearchParams(location.search), out = new URLSearchParams();
+    TAGS.forEach(function(k){ var v = here.get(k); if (v) out.set(k, v); });
+    var q = out.toString(); return q ? path + "?" + q : path;
+  }
+  function tagQuery(keys){
+    var here = new URLSearchParams(location.search), out = new URLSearchParams();
+    keys.forEach(function(k){ var v = here.get(k); if (v) out.set(k, v); });
+    var q = out.toString(); return q ? "&" + q : "";
+  }
+  var GOTO = withTags("/gotofounder");
+  var dialog = document.getElementById("signup-dialog");
+  var frame = document.getElementById("signup-frame");
+  var loading = document.getElementById("signup-loading");
+  var nextBar = document.getElementById("signup-next");
+  nextBar.querySelector("a").href = GOTO;
+  var fanEmail = "", fanSignedUp = false, timer = null, note = null;
+
+  function openFanSignup(){
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (note) note.textContent = "";
+    fanSignedUp = false;
+    nextBar.classList.remove("show");
+    loading.style.display = "";
+    frame.style.height = "560px";
+    var src = MEMBERS + "/signup/embed?email=" + encodeURIComponent(fanEmail) + tagQuery(["utm_source", "utm_medium", "utm_campaign", "utm_content"]);
+    if (frame.getAttribute("src") !== src) frame.src = src;
+    try { if (window.gtag) window.gtag("event", "sign_up_start", { method: "360_page" }); } catch (e) {}
+    if (typeof dialog.showModal === "function") {
+      if (!dialog.open) dialog.showModal();
+      document.documentElement.style.overflow = "hidden";
+    } else {
+      location.href = src;   // very old browsers without <dialog>
+    }
+  }
+
+  frame.addEventListener("load", function(){ loading.style.display = "none"; });
+  window.addEventListener("message", function(e){
+    if (e.origin !== MEMBERS || !e.data || e.data.type !== "nbbl-signup") return;
+    if (typeof e.data.height === "number" && e.data.height > 0) {
+      frame.style.height = Math.min(Math.max(e.data.height, 200), 2000) + "px";
+    }
+    if (e.data.step === "redirect") {
+      var to;
+      try { to = new URL(e.data.url, location.href); } catch (x) { to = null; }
+      if (to && (to.origin === location.origin || /^https:\/\/(www\.)?nobackboard\.com$/.test(to.origin))) {
+        fanSignedUp = true;
+        try { sessionStorage.setItem("nbbl_fan_joined", "1"); } catch (x) {}
+        var here = new URLSearchParams(location.search);
+        TAGS.forEach(function(k){ var v = here.get(k); if (v && !to.searchParams.has(k)) to.searchParams.set(k, v); });
+        location.href = to.href;
+      }
+      return;
+    }
+    if (e.data.step === "sent") {
+      fanSignedUp = true;
+      try { sessionStorage.setItem("nbbl_fan_joined", "1"); } catch (x) {}
+      nextBar.classList.add("show");
+    }
+  });
+  document.getElementById("signup-close").addEventListener("click", function(){ dialog.close(); });
+  dialog.addEventListener("click", function(e){ if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener("close", function(){
+    document.documentElement.style.overflow = "";
+    if (fanSignedUp) location.href = GOTO;
+  });
+
+  function showSuccess(email){
+    fanEmail = email || "";
     document.getElementById("notifyForm").style.display = "none";
     document.getElementById("success").style.display = "block";
+    document.getElementById("successMsg").textContent =
+      "Check your email for a confirmation. You're also eligible for a free NBBL fan account.";
     var wrap = document.getElementById("ksWrap");
-    if (C.KICKSTARTER_URL){
-      document.getElementById("successMsg").textContent =
-        "One more step: tap \u201cNotify me on launch\u201d on our Kickstarter page so Kickstarter pings you the second we go live.";
-      var a = document.createElement("a");
-      a.className = "btn-ks"; a.href = C.KICKSTARTER_URL; a.target = "_blank"; a.rel = "noopener";
-      a.textContent = "Follow on Kickstarter";
-      wrap.appendChild(a);
-    } else {
-      var g = document.createElement("a");
-      g.className = "btn-ghost"; g.href = "#collection"; g.textContent = "See the collection";
-      wrap.appendChild(g);
-    }
+    var go = document.createElement("button");
+    go.type = "button"; go.className = "btn-ks"; go.style.background = "var(--yellow)"; go.style.color = "var(--black)";
+    go.textContent = "Get my free fan account";
+    go.addEventListener("click", openFanSignup);
+    wrap.appendChild(go);
+    note = document.createElement("p");
+    note.className = "fine"; note.setAttribute("aria-live", "polite");
+    wrap.appendChild(note);
+    var left = WAIT;
+    (function step(){
+      if (left <= 0) { openFanSignup(); return; }
+      note.textContent = "Opening your free fan account sign-up in " + left + "\u2026";
+      left -= 1; timer = setTimeout(step, 1000);
+    })();
     try { if (window.gtag) window.gtag("event", "generate_lead", { form: "nbbl_360_notify" }); } catch (e) {}
   }
 
@@ -412,7 +510,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:#7d7d86;font-size:1
     }).then(function(r){
       return r.json().catch(function(){return {};}).then(function(j){ return {ok:r.ok, j:j}; });
     }).then(function(res){
-      if (res.ok && res.j && res.j.ok){ showSuccess(); return; }
+      if (res.ok && res.j && res.j.ok){ showSuccess(email); return; }
       showErr((res.j && res.j.error) || "Something went wrong. Please try again in a moment.");
     }).catch(function(){
       showErr("Couldn't reach the server. Check your connection and try again.");

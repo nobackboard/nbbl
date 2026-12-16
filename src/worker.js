@@ -191,12 +191,97 @@ async function handleContact(request, env) {
 }
 
 // ---- /api/360-notify: 360 Edition "Notify me" sign-ups (nobackboard.com/360) ----
-// Adds the visitor to NBBL HubSpot through the public Forms endpoint (no token), on the page
-// "nobackboard.com/360" so the sign-ups can be listed by form-submission page in HubSpot.
-// HUBSPOT_360_FORM_GUID (optional var) points at a dedicated form; otherwise the site's collected form is used.
-// With HUBSPOT_PRIVATE_APP_TOKEN set, a Note with the piece they want and any UTM tags is added to the contact.
+// 1. With HUBSPOT_PRIVATE_APP_TOKEN: creates the contact as a marketing contact (hs_marketable_status),
+//    falling back to a plain create if HubSpot refuses that property, or finds the contact if it exists.
+// 2. Submits to HubSpot's public Forms endpoint on page "nobackboard.com/360" (form HUBSPOT_360_FORM_GUID
+//    if set, otherwise the site's collected form), so sign-ups can be listed by form-submission page.
+// 3. Adds a Note (piece wanted, consent, UTM tags) to the contact.
+// 4. Emails the visitor a confirmation (with the free fan account link) and the team a notice, via Resend.
 const NOTIFY_360_PAGE_NAME = 'NBBL | 360 Edition — Notify Me';
 const NOTIFY_360_INTERESTS = ['UHoop Set', 'Jersey', 'Hoodie', 'Tee'];
+const NOTIFY_360_FAN_URL = 'https://nobackboard.com/fan';
+
+async function hubspot360Contact(token, email, firstname) {
+  const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
+  const base = { email, ...(firstname ? { firstname } : {}) };
+  const create = (properties) =>
+    fetch('https://api.hubapi.com/crm/v3/objects/contacts', { method: 'POST', headers, body: JSON.stringify({ properties }) });
+  let res = await create({ ...base, hs_marketable_status: 'true' });
+  let body = await res.json().catch(() => ({}));
+  if (res.ok) return { id: body.id, marketing: 'set', created: true };
+  if (res.status === 409) {
+    const m = String(body.message || '').match(/Existing ID:\s*(\d+)/);
+    return { id: m ? m[1] : null, marketing: 'existing-contact', created: false };
+  }
+  // HubSpot refused the marketing status (read-only on this account): create the contact without it.
+  console.error('[360-notify] marketing-status create refused:', res.status, JSON.stringify(body).slice(0, 300));
+  res = await create(base);
+  body = await res.json().catch(() => ({}));
+  if (res.ok) return { id: body.id, marketing: 'refused', created: true };
+  if (res.status === 409) {
+    const m = String(body.message || '').match(/Existing ID:\s*(\d+)/);
+    return { id: m ? m[1] : null, marketing: 'refused', created: false };
+  }
+  throw new Error('contact create failed: ' + res.status + ' ' + JSON.stringify(body).slice(0, 200));
+}
+
+function confirmation360(firstname) {
+  const hi = firstname ? `Hi ${firstname},` : 'Hi,';
+  const text = [
+    hi,
+    '',
+    "Thanks for signing up. You're on the list for the 360 Edition, No Backboard Basketball League's limited-edition apparel showcasing the UHoop: a jersey, a hoodie and a tee.",
+    '',
+    'The jersey is personalized with your number on the front and back and your name on the back.',
+    '',
+    "We'll email you when the Kickstarter goes live on January 1, 2027, and you'll get the Early Bird jersey link before launch.",
+    '',
+    "You're also eligible for a free NBBL fan account: weekly highlights, event news and a first look at everything NBBL. Create yours here:",
+    NOTIFY_360_FAN_URL,
+    '(Fan accounts are for adults 18+. A parent or guardian can add a teen, 13 to 17.)',
+    '',
+    'No Backboard Basketball League',
+    '',
+    "You're receiving this because you signed up at nobackboard.com/360. To stop 360 Edition updates, reply with \"unsubscribe\".",
+  ].join('\n');
+  const p = 'margin:0 0 16px;font-size:16px;line-height:1.55;color:#e8e8ec';
+  const html =
+    '<div style="background:#0b0b0c;padding:32px 16px;font-family:Inter,Arial,Helvetica,sans-serif">' +
+    '<div style="max-width:560px;margin:0 auto;background:#141416;border:1px solid #2c2c31;border-radius:16px;overflow:hidden">' +
+    '<div style="height:6px;background:linear-gradient(90deg,#ffc72c,#d7261e)"></div>' +
+    '<div style="padding:28px 28px 8px">' +
+    '<p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ffc72c">No Backboard Basketball League</p>' +
+    '<h1 style="margin:0 0 18px;font-size:30px;line-height:1.1;color:#ffffff">You\'re on the list for the 360 Edition</h1>' +
+    `<p style="${p}">${escapeHtml(hi)}</p>` +
+    `<p style="${p}">Thanks for signing up. The 360 Edition is our limited-edition apparel showcasing the UHoop: a jersey, a hoodie and a tee.</p>` +
+    `<p style="${p}"><strong style="color:#ffc72c">The jersey is personalized with your number on the front and back and your name on the back.</strong></p>` +
+    `<p style="${p}">We'll email you when the Kickstarter goes live on <strong style="color:#ffffff">January 1, 2027</strong>, and you'll get the Early Bird jersey link before launch.</p>` +
+    '<div style="margin:24px 0;padding:20px;border-radius:12px;background:#1d1d21;border:1px solid #33333a">' +
+    '<p style="margin:0 0 8px;font-size:18px;font-weight:700;color:#ffffff">You\'re eligible for a free fan account</p>' +
+    `<p style="margin:0 0 16px;font-size:15px;line-height:1.5;color:#c9c9cf">Weekly highlights, event news and a first look at everything NBBL.</p>` +
+    `<a href="${NOTIFY_360_FAN_URL}" style="display:inline-block;background:#ffc72c;color:#0b0b0c;text-decoration:none;font-weight:800;font-size:16px;padding:13px 22px;border-radius:10px">Create my free fan account</a>` +
+    '<p style="margin:14px 0 0;font-size:12px;line-height:1.5;color:#8d8d96">Fan accounts are for adults 18+. A parent or guardian can add a teen (13 to 17).</p></div>' +
+    `<p style="${p}">No Backboard Basketball League</p></div>` +
+    '<div style="padding:16px 28px 24px;border-top:1px solid #2c2c31"><p style="margin:0;font-size:12px;line-height:1.5;color:#7d7d86">You\'re receiving this because you signed up at nobackboard.com/360. To stop 360 Edition updates, reply with "unsubscribe".</p></div>' +
+    '</div></div>';
+  return { text, html };
+}
+
+async function send360Email(env, payload, label) {
+  if (!env.RESEND_API_KEY) return 'skipped';
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: env.RESEND_FROM_EMAIL || DEFAULT_FROM, ...payload }),
+    });
+    if (!res.ok) console.error(`[360-notify] ${label} email failed:`, res.status, (await res.text()).slice(0, 300));
+    return res.ok ? 'ok' : 'failed';
+  } catch (err) {
+    console.error(`[360-notify] ${label} email error:`, err && err.message ? err.message : err);
+    return 'failed';
+  }
+}
 
 async function handle360Notify(request, env) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
@@ -211,7 +296,7 @@ async function handle360Notify(request, env) {
   if (String(body._gotcha || '').trim()) return json({ ok: true });
 
   const email = String(body.email || '').trim().slice(0, 254);
-  const firstname = String(body.firstname || '').trim().slice(0, 100);
+  const firstname = String(body.firstname || '').trim().replace(/[\r\n]+/g, ' ').slice(0, 100);
   const interest = NOTIFY_360_INTERESTS.includes(body.interest) ? body.interest : '';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json({ error: 'Please enter a valid email address.' }, 400);
   if (body.consent !== true) return json({ error: 'Please check the box so we can email you about the drop.' }, 400);
@@ -226,6 +311,18 @@ async function handle360Notify(request, env) {
     for (const [k, v] of new URL(pageUri).searchParams) if (k.startsWith('utm_')) utm[k] = String(v).slice(0, 200);
   } catch {}
 
+  // 1. Contact, as a marketing contact where HubSpot allows it.
+  const token = env.HUBSPOT_PRIVATE_APP_TOKEN;
+  let contact = null;
+  if (token) {
+    try {
+      contact = await hubspot360Contact(token, email, firstname);
+    } catch (err) {
+      console.error('[360-notify] HubSpot contact error:', err && err.message ? err.message : err);
+    }
+  }
+
+  // 2. Form submission on the /360 page.
   const portalId = env.HUBSPOT_PORTAL_ID || HUBSPOT_DEFAULT_PORTAL_ID;
   const formGuid = env.HUBSPOT_360_FORM_GUID || env.HUBSPOT_FORM_GUID || HUBSPOT_DEFAULT_FORM_GUID;
   const context = { pageUri, pageName: NOTIFY_360_PAGE_NAME };
@@ -234,7 +331,6 @@ async function handle360Notify(request, env) {
   const ip = request.headers.get('cf-connecting-ip');
   if (ip) context.ipAddress = ip;
   const fields = [...(firstname ? [{ name: 'firstname', value: firstname }] : []), { name: 'email', value: email }];
-
   try {
     const res = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${portalId}/${formGuid}`, {
       method: 'POST',
@@ -244,53 +340,68 @@ async function handle360Notify(request, env) {
     if (!res.ok) {
       const b = await res.json().catch(() => ({}));
       console.error('[360-notify] HubSpot Forms API response:', res.status, JSON.stringify(b).slice(0, 500));
-      const bad = JSON.stringify(b).includes('INVALID_EMAIL');
-      return json({ error: bad ? "That email didn't go through. Please double-check it." : 'Something went wrong. Please try again in a moment.' }, bad ? 400 : 502);
+      if (!contact || !contact.id) {
+        const bad = JSON.stringify(b).includes('INVALID_EMAIL');
+        return json({ error: bad ? "That email didn't go through. Please double-check it." : 'Something went wrong. Please try again in a moment.' }, bad ? 400 : 502);
+      }
     }
   } catch (err) {
     console.error('[360-notify] HubSpot error:', err && err.message ? err.message : err);
-    return json({ error: 'Something went wrong. Please try again in a moment.' }, 502);
+    if (!contact || !contact.id) return json({ error: 'Something went wrong. Please try again in a moment.' }, 502);
   }
 
+  // 3. Note on the contact.
   let hubspotNote = 'skipped';
-  const token = env.HUBSPOT_PRIVATE_APP_TOKEN;
-  if (token) {
-    const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
+  if (token && contact && contact.id) {
     try {
-      // Upsert by email (sets only email) so a brand-new contact exists right away for the note.
-      const search = await fetch('https://api.hubapi.com/crm/v3/objects/contacts/batch/upsert', {
+      const utmLines = Object.entries(utm).map(([k, v]) => `${escapeHtml(k)}: ${escapeHtml(v)}`).join('<br>');
+      const noteBody =
+        '<p><strong>360 Edition notify-me sign-up (nobackboard.com/360)</strong></p>' +
+        `<p>Interested in: ${escapeHtml(interest || 'not given')}<br>Email consent: yes</p>` +
+        (utmLines ? `<p>${utmLines}</p>` : '');
+      const nr = await fetch('https://api.hubapi.com/crm/v3/objects/notes', {
         method: 'POST',
-        headers,
-        body: JSON.stringify({ inputs: [{ idProperty: 'email', id: email, properties: { email } }] }),
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          properties: { hs_timestamp: new Date().toISOString(), hs_note_body: noteBody },
+          associations: [{ to: { id: contact.id }, types: [{ associationCategory: 'HUBSPOT_DEFINED', associationTypeId: 202 }] }],
+        }),
       });
-      const sb = await search.json().catch(() => ({}));
-      const contactId = sb && sb.results && sb.results[0] && sb.results[0].id;
-      if (contactId) {
-        const utmLines = Object.entries(utm).map(([k, v]) => `${escapeHtml(k)}: ${escapeHtml(v)}`).join('<br>');
-        const noteBody =
-          '<p><strong>360 Edition notify-me sign-up (nobackboard.com/360)</strong></p>' +
-          `<p>Interested in: ${escapeHtml(interest || 'not given')}<br>Email consent: yes</p>` +
-          (utmLines ? `<p>${utmLines}</p>` : '');
-        const nr = await fetch('https://api.hubapi.com/crm/v3/objects/notes', {
-          method: 'POST',
-          headers,
-          body: JSON.stringify({
-            properties: { hs_timestamp: new Date().toISOString(), hs_note_body: noteBody },
-            associations: [{ to: { id: contactId }, types: [{ associationCategory: 'HUBSPOT_DEFINED', associationTypeId: 202 }] }],
-          }),
-        });
-        hubspotNote = nr.ok ? 'ok' : 'failed';
-        if (!nr.ok) console.error('[360-notify] HubSpot note failed:', nr.status, (await nr.text()).slice(0, 300));
-      } else {
-        hubspotNote = 'failed';
-        console.error('[360-notify] HubSpot contact upsert failed:', search.status, JSON.stringify(sb).slice(0, 300));
-      }
+      hubspotNote = nr.ok ? 'ok' : 'failed';
+      if (!nr.ok) console.error('[360-notify] HubSpot note failed:', nr.status, (await nr.text()).slice(0, 300));
     } catch (err) {
       hubspotNote = 'failed';
       console.error('[360-notify] HubSpot note error:', err && err.message ? err.message : err);
     }
   }
-  return json({ ok: true, hubspotNote });
+
+  // 4. Emails: confirmation to the visitor, notice to the team.
+  const conf = confirmation360(firstname);
+  const marketing = contact ? contact.marketing : 'no-token';
+  const marketingLine = {
+    set: 'Marketing contact: yes (set on create)',
+    'existing-contact': 'Marketing contact: existing HubSpot contact, status unchanged (set it in HubSpot if needed)',
+    refused: 'Marketing contact: HubSpot refused the status; set it in HubSpot',
+    'no-token': 'Marketing contact: not set (no HubSpot token)',
+  }[marketing] || 'Marketing contact: unknown';
+  const noticeTo = env.NOTIFY_360_TO ? env.NOTIFY_360_TO.split(',').map((s) => s.trim()).filter(Boolean) : CONTACT_TO;
+  const noticeText = [
+    '360 Edition notify-me sign-up (nobackboard.com/360)',
+    '',
+    `Name: ${firstname || '(not given)'}`,
+    `Email: ${email}`,
+    `Interested in: ${interest || 'not given'}`,
+    'Email consent: yes',
+    marketingLine,
+    ...Object.entries(utm).map(([k, v]) => `${k}: ${v}`),
+    `Page: ${pageUri}`,
+  ].join('\n');
+  const [confirmation, notification] = await Promise.all([
+    send360Email(env, { to: [email], reply_to: CONTACT_TO[0], subject: "You're on the list: NBBL 360 Edition", text: conf.text, html: conf.html }, 'confirmation'),
+    send360Email(env, { to: noticeTo, reply_to: email, subject: `360 Edition sign-up: ${firstname || email}${interest ? ` (${interest})` : ''}`, text: noticeText }, 'notification'),
+  ]);
+
+  return json({ ok: true, marketing, hubspotNote, confirmation, notification, next: NOTIFY_360_FAN_URL });
 }
 
 // ---- /api/azmagic-survey: AZ Magic family survey (nobackboard.com/azmagic) ----
