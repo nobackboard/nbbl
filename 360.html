@@ -57,6 +57,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.92);backdrop-f
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(215,38,30,0)}100%{box-shadow:0 0 0 0 rgba(215,38,30,0)}}
 h1.display{font-size:clamp(54px,8vw,104px)}
 h1 .y{color:var(--yellow)} h1 .r{color:var(--red)}
+.lede .hl{color:var(--yellow);font-weight:700}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-left:10px;vertical-align:middle}
+.piece p strong{color:var(--yellow)}
 .lede{font-size:clamp(17px,1.6vw,20px);color:#d6d6db;max-width:34em;margin:22px 0 28px}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
 .fact{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
@@ -185,8 +188,9 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:#7d7d86;font-size:1
       <div>
         <div class="eyebrow"><span class="dot"></span>Limited edition · On Kickstarter January 1, 2027</div>
         <h1 class="display">360 <span class="y">Edition</span><br>The <span class="r">UHoop</span><br>Collection</h1>
-        <p class="lede">A limited-edition jersey, hoodie and tee from No Backboard Basketball League (NBBL), designed to showcase the UHoop, the hoop with no backboard. The jersey is personalized with your number on the front and back and your name on the back. One backer-only colorway, made only for the people who back the run. Get on the list and we'll tell you the minute it goes live.</p>
+        <p class="lede">A limited-edition jersey, hoodie and tee from No Backboard Basketball League (NBBL), designed to showcase the UHoop, the hoop with no backboard. <strong class="hl">The jersey is personalized with your number on the front and back and your name on the back.</strong> One backer-only colorway, made only for the people who back the run. Get on the list and we'll tell you the minute it goes live.</p>
         <div class="facts">
+          <div class="fact"><b>Jersey</b>Your name + number</div>
           <div class="fact"><b>Colorway</b>Black · Red · Yellow</div>
           <div class="fact"><b>UHoop Set</b>$149, free US shipping</div>
           <div class="fact"><b>Early Bird</b>First 25 jerseys, list first</div>
@@ -255,7 +259,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:#7d7d86;font-size:1
       <p class="caption"><b>Concept mockup.</b> Not a finished design or a photo of a produced garment. Sample photos will be shared once they arrive.</p>
 
       <div class="pieces">
-        <div class="piece"><div class="num">01</div><h3>The Jersey <span class="pr">$65</span></h3><p>Personalized for you: your number on the front and back, and your name across the back. All-over print with NBBL on the chest and 360 Edition trim.</p></div>
+        <div class="piece"><div class="num">01<span class="tag">Personalized</span></div><h3>The Jersey <span class="pr">$65</span></h3><p><strong>Personalized for you: your number on the front and back, and your name across the back.</strong> All-over print with NBBL on the chest and 360 Edition trim.</p></div>
         <div class="piece"><div class="num">02</div><h3>The Hoodie <span class="pr">$85</span></h3><p>All-over-print pullover with brushed fleece inside, a big NBBL front and the hoop graphic across the back.</p></div>
         <div class="piece"><div class="num">03</div><h3>The Tee <span class="pr">$42</span></h3><p>Small NBBL logo up front, “360 Edition / 360 Degrees of Game” and the hoop on the back. Easy everyday entry.</p></div>
       </div>
