@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
-/* KICKSTARTER_URL: paste the Kickstarter pre-launch link once Kickstarter approves the project.
-   After that, the thank-you message sends each new sign-up to it. */
+/* KICKSTARTER_URL: the Kickstarter pre-launch link, once Kickstarter approves the project.
+   (After a sign-up the page shows the thank-you for 5 seconds, then goes to /fan.) */
 window.NBBL_360 = { KICKSTARTER_URL: "" };
 </script>
 <style>
@@ -367,22 +367,26 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:#7d7d86;font-size:1
   }
   function emailOk(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
 
+  var FAN_URL = "/fan";
   function showSuccess(){
     document.getElementById("notifyForm").style.display = "none";
     document.getElementById("success").style.display = "block";
+    document.getElementById("successMsg").textContent =
+      "Check your email for a confirmation. You're also eligible for a free NBBL fan account.";
     var wrap = document.getElementById("ksWrap");
-    if (C.KICKSTARTER_URL){
-      document.getElementById("successMsg").textContent =
-        "One more step: tap \u201cNotify me on launch\u201d on our Kickstarter page so Kickstarter pings you the second we go live.";
-      var a = document.createElement("a");
-      a.className = "btn-ks"; a.href = C.KICKSTARTER_URL; a.target = "_blank"; a.rel = "noopener";
-      a.textContent = "Follow on Kickstarter";
-      wrap.appendChild(a);
-    } else {
-      var g = document.createElement("a");
-      g.className = "btn-ghost"; g.href = "#collection"; g.textContent = "See the collection";
-      wrap.appendChild(g);
-    }
+    var go = document.createElement("a");
+    go.className = "btn-ks"; go.href = FAN_URL; go.style.background = "var(--yellow)"; go.style.color = "var(--black)";
+    go.textContent = "Get my free fan account";
+    wrap.appendChild(go);
+    var note = document.createElement("p");
+    note.className = "fine"; note.setAttribute("aria-live", "polite");
+    wrap.appendChild(note);
+    var left = 5;
+    (function step(){
+      note.textContent = "Taking you there in " + left + "\u2026";
+      if (left <= 0) { location.href = FAN_URL; return; }
+      left -= 1; setTimeout(step, 1000);
+    })();
     try { if (window.gtag) window.gtag("event", "generate_lead", { form: "nbbl_360_notify" }); } catch (e) {}
   }
 
