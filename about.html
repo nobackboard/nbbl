@@ -24,7 +24,22 @@
         .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
         .about-nav a { transition: color 0.2s ease; }
         .about-nav a:hover { color: #E70910; }
-        .about-hero { padding-top: calc(5.5rem + env(safe-area-inset-top, 0px)); }
+        .about-nav-inner { min-height: 3.25rem; }
+        @media (min-width: 768px) { .about-nav-inner { min-height: 3.75rem; } }
+        .about-hero {
+            padding-top: calc(7.25rem + env(safe-area-inset-top, 0px));
+        }
+        @media (min-width: 768px) {
+            .about-hero { padding-top: calc(8.5rem + env(safe-area-inset-top, 0px)); }
+        }
+        .about-nav-about-current { display: none; }
+        @media (min-width: 640px) {
+            .about-nav-about-current { display: inline; }
+        }
+        .about-nav-cta {
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
         .about-kicker { color: #FFE500; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
         .about-lede { color: #b7bcc6; font-size: 1.125rem; line-height: 1.65; max-width: 42rem; }
         .about-corp { border-left: 4px solid #E70910; }
@@ -116,15 +131,15 @@
 </head>
 <body>
     <nav class="fixed w-full z-50 glass about-nav" aria-label="Primary">
-        <div class="px-4 py-3 md:px-6 md:py-4 flex justify-between items-center gap-3">
-            <a href="/" class="flex items-center gap-2 md:gap-3 shrink-0 text-inherit no-underline">
-                <img src="/logo.png" alt="" width="160" height="48" class="max-h-9 md:max-h-10 w-auto" aria-hidden="true">
-                <span class="text-lg md:text-2xl font-bold tracking-tighter text-white">NB<span class="text-[#E70910]">BL</span></span>
+        <div class="about-nav-inner px-3 py-2.5 sm:px-4 sm:py-3 md:px-6 md:py-4 flex justify-between items-center gap-4 sm:gap-3">
+            <a href="/" class="flex items-center gap-1.5 sm:gap-2 md:gap-3 min-w-0 shrink text-inherit no-underline">
+                <img src="/logo.png" alt="" width="160" height="48" class="max-h-8 sm:max-h-9 md:max-h-10 w-auto shrink-0" aria-hidden="true">
+                <span class="text-base sm:text-lg md:text-2xl font-bold tracking-tighter text-white truncate">NB<span class="text-[#E70910]">BL</span></span>
             </a>
-            <div class="flex items-center gap-3 md:gap-5 text-xs md:text-sm font-bold uppercase tracking-widest">
+            <div class="flex items-center gap-2.5 sm:gap-3 md:gap-5 text-xs md:text-sm font-bold uppercase tracking-wide sm:tracking-widest shrink-0">
                 <a href="/" class="text-white/90 hidden sm:inline">Home</a>
-                <a href="/about" class="text-[#FFE500]" aria-current="page">About</a>
-                <a href="https://nobackboard.com/founding" class="inline-flex items-center justify-center bg-[#E70910] text-white px-3 py-2 md:px-4 rounded-full text-[10px] md:text-xs tracking-wide hover:opacity-90 transition">Founding Member</a>
+                <a href="/about" class="about-nav-about-current text-[#FFE500]" aria-current="page">About</a>
+                <a href="https://nobackboard.com/founding" class="about-nav-cta inline-flex items-center justify-center bg-[#E70910] text-white px-2.5 py-2 sm:px-3 md:px-4 rounded-full text-[9px] sm:text-[10px] md:text-xs tracking-wide hover:opacity-90 transition max-w-[7.25rem] sm:max-w-none text-center leading-tight">Founding Member</a>
             </div>
         </div>
     </nav>
@@ -172,7 +187,7 @@
                     <div class="leader-photo-wrap">
                         <picture>
                             <source type="image/webp" srcset="/about-assets/michael-evans.webp">
-                            <img class="leader-photo" src="/about-assets/michael-evans.jpg" width="640" height="960" alt="Michael Evans, CFO and Interim CTO of No Backboard Basketball League" loading="lazy" decoding="async">
+                            <img class="leader-photo" src="/about-assets/michael-evans.jpg" width="640" height="960" alt="Michael Evans, CFO and Interim CTO of No Backboard Basketball League" loading="eager" decoding="async">
                         </picture>
                     </div>
                     <div class="leader-body">
@@ -218,7 +233,7 @@
         </div>
         <div class="nf-disc">
           <h4>Important information</h4>
-          <p>Not an investment. A Founding Membership is a one-time purchase of a fan membership for the stated term. It is not a security, investment, loan or ownership interest in No Backboard Basketball League LLC, Peach Basket Development Enterprise Inc. or any affiliate, and it carries no right to profits, revenue or voting.</p>
+          <p>Not an investment. A Founding Membership is a one-time purchase of a fan membership for the stated term. It is not a security, investment, loan or ownership interest in No Backboard Basketball League LLC, Peach Basket Development Enterprise Corporation or any affiliate, and it carries no right to profits, revenue or voting.</p>
         </div>
       </div>
     </footer>
