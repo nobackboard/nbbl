@@ -700,6 +700,7 @@ export default {
     // 360 Edition limited-edition apparel: "Notify me" page
     if (url.pathname === '/360' || url.pathname === '/360/') return servePage(env, url, request, '/360.html');
     // Free fan sign-up page (opens the NBBL MEMBERS sign-up in a pop-up), then the Founding Member benefits page
+    if (url.pathname === '/about' || url.pathname === '/about/') return servePage(env, url, request, '/about.html');
     if (url.pathname === '/fan' || url.pathname === '/fan/') return servePage(env, url, request, '/fan.html');
     if (url.pathname === '/gotofounder' || url.pathname === '/gotofounder/') return servePage(env, url, request, '/gotofounder.html');
     // AZ Magic family survey page: nobackboard.com/azmagic
