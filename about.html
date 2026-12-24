@@ -24,13 +24,19 @@
         .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
         .about-nav a { transition: color 0.2s ease; }
         .about-nav a:hover { color: #E70910; }
+        .about-nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 50;
+        }
         .about-nav-inner { min-height: 3.25rem; }
         @media (min-width: 768px) { .about-nav-inner { min-height: 3.75rem; } }
         .about-hero {
-            padding-top: calc(7.25rem + env(safe-area-inset-top, 0px));
+            padding-top: calc(3rem + env(safe-area-inset-top, 0px));
         }
         @media (min-width: 768px) {
-            .about-hero { padding-top: calc(8.5rem + env(safe-area-inset-top, 0px)); }
+            .about-hero { padding-top: calc(4rem + env(safe-area-inset-top, 0px)); }
         }
         .about-nav-about-current { display: none; }
         @media (min-width: 640px) {
@@ -54,28 +60,29 @@
             background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
         }
         @media (min-width: 768px) {
-            .leader-card { grid-template-columns: minmax(200px, 280px) minmax(0, 1fr); gap: 0; }
+            .leader-card {
+                grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+                gap: 0;
+                align-items: start;
+            }
         }
         .leader-photo-wrap {
             background: #11131a;
-            display: flex;
-            align-items: stretch;
-            justify-content: center;
-            min-height: 280px;
+            overflow: hidden;
+            line-height: 0;
         }
-        @media (min-width: 768px) {
-            .leader-photo-wrap { min-height: 100%; }
+        .leader-photo-wrap picture {
+            display: block;
+            width: 100%;
         }
         .leader-photo {
             width: 100%;
-            height: 100%;
-            min-height: 320px;
+            height: auto;
+            aspect-ratio: 2 / 3;
             object-fit: cover;
             object-position: top center;
             display: block;
-        }
-        @media (min-width: 768px) {
-            .leader-photo { min-height: 100%; max-height: 520px; }
+            vertical-align: top;
         }
         .leader-body { padding: 1.5rem 1.5rem 1.75rem; }
         @media (min-width: 768px) { .leader-body { padding: 2rem 2.25rem; } }
@@ -130,7 +137,7 @@
     </style>
 </head>
 <body>
-    <nav class="fixed w-full z-50 glass about-nav" aria-label="Primary">
+    <nav class="glass about-nav" aria-label="Primary">
         <div class="about-nav-inner px-3 py-2.5 sm:px-4 sm:py-3 md:px-6 md:py-4 flex justify-between items-center gap-4 sm:gap-3">
             <a href="/" class="flex items-center gap-1.5 sm:gap-2 md:gap-3 min-w-0 shrink text-inherit no-underline">
                 <img src="/logo.png" alt="" width="160" height="48" class="max-h-8 sm:max-h-9 md:max-h-10 w-auto shrink-0" aria-hidden="true">
@@ -166,7 +173,7 @@
                     <div class="leader-photo-wrap">
                         <picture>
                             <source type="image/webp" srcset="/about-assets/mark-tee-armstrong.webp">
-                            <img class="leader-photo" src="/about-assets/mark-tee-armstrong.jpg" width="640" height="960" alt="Mark Tee Armstrong, Founder and President of No Backboard Basketball League" loading="eager" decoding="async">
+                            <img class="leader-photo" src="/about-assets/mark-tee-armstrong.jpg" width="640" height="960" alt="Mark Tee Armstrong, Founder and President of No Backboard Basketball League" loading="eager" fetchpriority="high">
                         </picture>
                     </div>
                     <div class="leader-body">
@@ -187,7 +194,7 @@
                     <div class="leader-photo-wrap">
                         <picture>
                             <source type="image/webp" srcset="/about-assets/michael-evans.webp">
-                            <img class="leader-photo" src="/about-assets/michael-evans.jpg" width="640" height="960" alt="Michael Evans, CFO and Interim CTO of No Backboard Basketball League" loading="eager" decoding="async">
+                            <img class="leader-photo" src="/about-assets/michael-evans.jpg" width="640" height="960" alt="Michael Evans, CFO and Interim CTO of No Backboard Basketball League" loading="eager">
                         </picture>
                     </div>
                     <div class="leader-body">
